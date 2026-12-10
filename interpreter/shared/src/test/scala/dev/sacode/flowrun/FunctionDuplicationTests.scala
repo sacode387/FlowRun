@@ -31,7 +31,7 @@ object FunctionDuplicationTests extends TestSuite {
       val channel = Channel[FlowRun.Event]
       val model = ProgramModel(Program("p", "p", FlowRunConfig.default, main, List(source)), channel)
       model.duplicateFunction(source.id)
-      val restored = ProgramModel(model.ast.toJson.parseJson[Program], channel)
+      val restored = ProgramModel(model.ast.toJson().parseJson[Program], channel)
       var output = ""
       channel.attach { case FlowRun.Event.EvalOutput(text, _) => output = text; case _ => () }
       val interpreter = eval.Interpreter(restored, channel, Fixtures.setInterval, Fixtures.clearInterval)
@@ -91,9 +91,9 @@ object FunctionDuplicationTests extends TestSuite {
       val allIds = model.ast.allFunctions.flatMap(ids)
       assert(allIds.distinct.size == allIds.size)
       copy.statements.last.asInstanceOf[Return].maybeValue ==> Some("x")
-      val restored = model.ast.toJson.parseJson[Program]
+      val restored = model.ast.toJson().parseJson[Program]
       restored ==> model.ast
-      assert(restored.toJson.contains("calculate(x)"))
+      assert(restored.toJson().contains("calculate(x)"))
       model.ast.revision ==> 3
       updates ==> 2
       model.currentSelectedFunctionId = copy.id

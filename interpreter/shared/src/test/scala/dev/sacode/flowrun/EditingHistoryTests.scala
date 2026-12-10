@@ -38,7 +38,7 @@ object EditingHistoryTests extends TestSuite {
       m.ast.main.statements ==> List(Begin("b"), Return("r"))
       m.ast.revision ==> 10
       restored ==> 6
-      m.ast.toJson.parseJson[Program] ==> m.ast
+      m.ast.toJson().parseJson[Program] ==> m.ast
     }
     test("function add duplicate signature and delete restore valid selections") {
       val m = model

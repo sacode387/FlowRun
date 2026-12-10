@@ -112,7 +112,7 @@ class CtxMenu(programModel: ProgramModel, flowRunElements: FlowRunElements, flow
     copyButton.addEventListener(
       "click",
       (_: dom.MouseEvent) =>
-        val stmtJson = programModel.findStatement(nodeId).toJson
+        val stmtJson = programModel.findStatement(nodeId).toJson()
         dom.window.navigator.clipboard.writeText(stmtJson)
         flowrunChannel := FlowRun.Event.Deselected
     )
