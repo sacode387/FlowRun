@@ -186,7 +186,7 @@ class FlowRunEditor(
 
   @JSExport
   def json(): String =
-    programModel.ast.toJson
+    programModel.ast.toJson()
 
   @JSExport
   def funDOT(): String =

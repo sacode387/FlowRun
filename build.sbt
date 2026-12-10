@@ -1,6 +1,6 @@
 inThisBuild(
   List(
-    scalaVersion := "3.7.3",
+    scalaVersion := "3.9.0",
     evictionErrorLevel := Level.Warn,
     publish / skip := true,
     scalafmtSbt := true,
@@ -34,11 +34,8 @@ lazy val editor = (project in file("editor"))
       "com.lihaoyi" %%% "utest" % "0.9.1" % Test
     ),
     scalacOptions ++= Seq(
-      "-Xmax-inlines",
-      "128",
       "-Wsafe-init",
-      "-deprecation",
-      "-Yretain-trees"
+      "-deprecation"
     ),
 
     // tests
@@ -56,15 +53,12 @@ lazy val interpreter = crossProject(JVMPlatform, JSPlatform)
     libraryDependencies ++= Seq(
       "io.github.cquiroz" %%% "scala-java-time" % "2.6.0",
       "com.outr" %%% "reactify" % "4.1.3",
-      "ba.sake" %%% "tupson" % "0.18.0",
+      "ba.sake" %%% "tupson" % "0.35.0",
       "com.lihaoyi" %%% "utest" % "0.9.1" % Test
     ),
     scalacOptions ++= Seq(
-      "-Xmax-inlines",
-      "128",
       "-Wsafe-init",
-      "-deprecation",
-      "-Yretain-trees"
+      "-deprecation"
     ),
 
     // tests
