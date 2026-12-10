@@ -52,7 +52,7 @@ lazy val interpreter = crossProject(JVMPlatform, JSPlatform)
     libraryDependencies ++= Seq(
       "io.github.cquiroz" %%% "scala-java-time" % "2.6.0",
       "com.outr" %%% "reactify" % "4.1.3",
-      "ba.sake" %%% "tupson" % "0.35.0",
+      "ba.sake" %%% "tupson" % "0.34.0",
       "com.lihaoyi" %%% "utest" % "0.9.1" % Test
     ),
     scalacOptions ++= Seq(
