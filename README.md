@@ -1,57 +1,61 @@
-
 # FlowRun
 
-Flowcharts, runnable in your browser!
+Flowcharts you can run in your browser.
 
----
+**[Try it online →](https://sacode387.github.io/FlowRun/)**: standalone editor examples, including a blank editor and a read-only one.
+
 ## Features
-- simple and fast flowchart editor
-- run program inside your browser, locally
-- export program into JSON
-- readonly mode for documentation/tutorials
-- predefined functions
-- precise error reporting
+
+- Simple, fast flowchart editor
+- Runs programs locally in your browser
+- Step-by-step execution, breakpoints and a debug view of variables
+- Generates equivalent source code in other languages
+- Export and import programs as JSON
+- Read-only mode for documentation and tutorials
+- Built-in (predefined) functions
+- Precise error reporting
+
+## Language
 
 ### Data types
-- `Integer` - whole number
-- `Real` - decimal number
-- `String` - text
-- `Boolean` - true/false
-- `Integer[]` - array of `Integer`s
-- `Real[]` - array of `Real`s
-- `String[]` - array of `String`s
-- `Boolean[]` - array of `Boolean`s
-- `Integer[][]` - matrix of `Integer`s
-- `Real[][]` - matrix of `Real`s
-- `String[][]` - matrix of `String`s
-- `Boolean[][]` - matrix of `Boolean`s
+
+| Type        | Description    | Array       | Matrix        |
+|-------------|----------------|-------------|---------------|
+| `Integer`   | whole number   | `Integer[]` | `Integer[][]` |
+| `Real`      | decimal number | `Real[]`    | `Real[][]`    |
+| `String`    | text           | `String[]`  | `String[][]`  |
+| `Boolean`   | true / false   | `Boolean[]` | `Boolean[][]` |
 
 ### Operators
-- `+`, `-`, `*`, `/`, `%` for arithmetic operations
-- `&&`, `||`, `!` for boolean operations
-- `<`, `<=`, `==`, `!=`, `>`, `>=` for comparing numbers
-- `==`, `!=` for comparing non-numeric values
 
-The rules of precedence should be familiar to you from mathematics.  
-For example:
-- `*` has higher precedence than `+`:  
-  `2 + 2 * 2` == `2 + 4` == `6`.
-- `&&` has higher precedence than `||`:  
-  `true || false && true` == `true || false` == `true`.
+| Operators                          | Purpose                     |
+|------------------------------------|-----------------------------|
+| `+` `-` `*` `/` `%`                | arithmetic                  |
+| `&&` `\|\|` `!`                    | boolean logic               |
+| `<` `<=` `==` `!=` `>` `>=`        | comparing numbers           |
+| `==` `!=`                          | comparing non-numeric values |
+
+Precedence follows the usual rules from mathematics, for example:
+
+- `*` binds tighter than `+`: `2 + 2 * 2` → `2 + 4` → `6`
+- `&&` binds tighter than `||`: `true || false && true` → `true || false` → `true`
 
 ### Functions
-You can define new functions and use them from your `main` function.  
-Functions have a *return type*, the type of value which it returns.  
-For example, if you calculate a sum of two `Integer`s, the result would also be an `Integer` (return type).
 
-The return type can also be `Void`, which means it doesn't return anything, it just executes and that's it.  
-For example, it could calculate something, print it and exit.
+Besides `main`, you can define your own functions and call them from `main` or from each other.
 
-There are also some *predefined functions* that you can use, they are defined automatically in FlowRun.  
-You can find them [here](https://github.com/sacode387/FlowRun/blob/master/core/src/main/scala/dev/sacode/flowrun/ast/PredefinedFunction.scala)
+Every function has a *return type*: the type of the value it returns.
+A function that adds two `Integer`s, for example, returns an `Integer`.
+A return type of `Void` means the function returns nothing: it just runs, for example to compute and print something.
 
+FlowRun also ships with [predefined functions](interpreter/shared/src/main/scala/dev/sacode/flowrun/ast/PredefinedFunction.scala) that are available in every program.
 
----
-## Implementation details
-Written in [ScalaJS](https://www.scala-js.org/).  
-Uses [d3-graphviz](https://github.com/magjac/d3-graphviz) to display the flowcharts.
+## Development
+
+See [CONTRIBUTING.md](CONTRIBUTING.md).
+
+Written in [Scala.js](https://www.scala-js.org/); flowcharts are rendered with [d3-graphviz](https://github.com/magjac/d3-graphviz).
+
+## License
+
+[Apache 2.0](LICENSE)
