@@ -29,3 +29,6 @@ package-lock.json
 
 _site/
 .flatmark-cache/
+
+# git worktrees
+.worktrees/
