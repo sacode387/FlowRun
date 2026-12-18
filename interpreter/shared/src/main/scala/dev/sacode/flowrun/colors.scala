@@ -12,7 +12,12 @@ case class FlowRunTheme(
     ioNode: Color,
     loopNode: Color,
     callNode: Color,
-    commentNode: Color
+    commentNode: Color,
+    // Defaults keep themes written before these existed looking the same.
+    fontColor: String = "#1E293B",
+    edgeColor: String = "#475569",
+    trueLabelColor: String = "forestgreen",
+    falseLabelColor: String = "red"
 ) {
   def withFontName(fontName: String) = copy(fontName = fontName)
   def withStartEndNode(startEndNode: Color) = copy(startEndNode = startEndNode)
@@ -22,6 +27,10 @@ case class FlowRunTheme(
   def withLoopNode(loopNode: Color) = copy(loopNode = loopNode)
   def withCallNode(callNode: Color) = copy(callNode = callNode)
   def withCommentNode(commentNode: Color) = copy(commentNode = commentNode)
+  def withFontColor(fontColor: String) = copy(fontColor = fontColor)
+  def withEdgeColor(edgeColor: String) = copy(edgeColor = edgeColor)
+  def withTrueLabelColor(trueLabelColor: String) = copy(trueLabelColor = trueLabelColor)
+  def withFalseLabelColor(falseLabelColor: String) = copy(falseLabelColor = falseLabelColor)
 }
 
 @JSExportTopLevel("FlowRunThemeObj")

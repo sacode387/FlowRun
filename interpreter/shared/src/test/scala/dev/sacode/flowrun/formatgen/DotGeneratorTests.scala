@@ -59,6 +59,40 @@ object DotGeneratorTests extends TestSuite {
   }
 
   val tests = Tests {
+    test("the theme colors edges, branch labels and default text") {
+      val theme = FlowRunTheme.default
+        .withFontColor("#000001")
+        .withEdgeColor("#000002")
+        .withTrueLabelColor("#000003")
+        .withFalseLabelColor("#000004")
+      // Covers the compact choice chain, a classic two-sided if and every loop kind.
+      val main = Function(
+        "main",
+        "main",
+        statements = List(
+          Begin("begin"),
+          chain(onTrue = false),
+          branch("two", List(Assign("yes", "x", "1")), List(Output("no", "x", true))),
+          While("w", "x > 0", Block("wb", List(Assign("dec", "x", "x - 1")))),
+          DoWhile("dw", "x < 3", Block("dwb", List(Assign("inc", "x", "x + 1")))),
+          ForLoop("fl", "i", "0", "1", "3", Block("flb", List(Output("pi", "i", true)))),
+          Return("return")
+        )
+      )
+      val dot = DotGenerator(main, theme).generate
+
+      assert(
+        dot.contains("""fontcolor="#000001""""),
+        dot.contains("""color="#000002""""),
+        dot.contains("""fontcolor="#000003""""),
+        dot.contains("""fontcolor="#000004""""),
+        !dot.contains("forestgreen"),
+        !dot.contains("\"red\""),
+        !dot.contains("#475569"),
+        !dot.contains("#1E293B")
+      )
+    }
+
     test("diagram defaults soften the palette without changing semantic shapes") {
       val dot = chart(Assign("assign", "x", "1"), Input("input", "x", None), branch("if"))
 
