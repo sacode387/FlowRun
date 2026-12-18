@@ -15,6 +15,9 @@ private[formatgen] final class CompactChoiceDotGenerator(
 ) {
   import layout.{ChoiceLane, ChoiceFork}
 
+  private def labelColor(onTrue: Boolean): String =
+    if onTrue then flowRunTheme.trueLabelColor else flowRunTheme.falseLabelColor
+
   def supports(root: If): Boolean = layout.fork(root).nonEmpty || layout.lane(root).nonEmpty
 
   def nodes(root: If, blockId: String, x: Int, y: Int): (String, Int) =
@@ -55,7 +58,7 @@ private[formatgen] final class CompactChoiceDotGenerator(
       val from = if onTrue then "e" else "w"
       val to = if onTrue then "w" else "e"
       s"""${root.id}:$from -> ${child.id}:$to [id="${root.id}@${block.id}" ${edgeAttrs(child.id)}
-         | taillabel="$onTrue" fontcolor="${if onTrue then "forestgreen" else "red"}"]
+         | taillabel="$onTrue" fontcolor="${labelColor(onTrue)}"]
          |${choiceEdges(lane, block.id, s"end_${root.id}", from, to)}
          |""".stripMargin
     }
@@ -110,7 +113,7 @@ private[formatgen] final class CompactChoiceDotGenerator(
     def edge(from: String, to: String, id: String, label: String = ""): String =
       s"""$from -> $to [id="$id" ${edgeAttrs(to)} $label]"""
     def label(value: Boolean): String =
-      s"""taillabel="$value" fontcolor="${if value then "forestgreen" else "red"}""""
+      s"""taillabel="$value" fontcolor="${labelColor(value)}""""
     def bodyEdges(block: Block, end: String): String =
       block.statements
         .zip(block.statements.drop(1).map(_.firstNodeId) :+ end)

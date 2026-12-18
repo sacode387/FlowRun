@@ -16,8 +16,8 @@ class DotGenerator(function: Function, flowRunTheme: FlowRunTheme) {
     |digraph {
     |  bgcolor="transparent"
     |
-    |  node [penwidth=1.2 fontsize="12" shape="box" style="filled" fontcolor="#1E293B" fontname="${flowRunTheme.fontName}"]
-    |  edge [penwidth=1.35 fontsize="10" color="#475569" arrowsize=0.7 fontname="${flowRunTheme.fontName}"]
+    |  node [penwidth=1.2 fontsize="12" shape="box" style="filled" fontcolor="${flowRunTheme.fontColor}" fontname="${flowRunTheme.fontName}"]
+    |  edge [penwidth=1.35 fontsize="10" color="${flowRunTheme.edgeColor}" arrowsize=0.7 fontname="${flowRunTheme.fontName}"]
     |
     |#########
     |# NODES #
@@ -370,7 +370,7 @@ class DotGenerator(function: Function, flowRunTheme: FlowRunTheme) {
         s"""|## IF-TRUE
             |${stmt.id}:e -> $trueDummyUpId [id="${stmt.id}@${stmt.trueBlock.id}" ${edgeAttrs(
              trueDummyUpId
-           )} taillabel="true" fontcolor="forestgreen"]
+           )} taillabel="true" fontcolor="${flowRunTheme.trueLabelColor}"]
             |$trueDummyUpId -> $firstTrueNodeId:n [id="${stmt.id}@${stmt.trueBlock.id}" ${edgeAttrs(firstTrueNodeId)}]
             |
             |$trueEdgeDOTs
@@ -381,7 +381,7 @@ class DotGenerator(function: Function, flowRunTheme: FlowRunTheme) {
             |## IF-FALSE
             |${stmt.id}:w -> $falseDummyUpId [id="${stmt.id}@${stmt.falseBlock.id}" ${edgeAttrs(
              falseDummyUpId
-           )} taillabel="false" fontcolor="red"]
+           )} taillabel="false" fontcolor="${flowRunTheme.falseLabelColor}"]
             |$falseDummyUpId -> $firstFalseNodeId:n [id="${stmt.id}@${stmt.falseBlock.id}" ${edgeAttrs(
              firstFalseNodeId
            )}]
@@ -421,7 +421,7 @@ class DotGenerator(function: Function, flowRunTheme: FlowRunTheme) {
         s"""|## WHILE-TRUE
             |${stmt.id}:e -> $trueDummyUpId [id="${stmt.id}@${stmt.body.id}" ${edgeAttrs(
              trueDummyUpId
-           )} taillabel="true" fontcolor="forestgreen"]
+           )} taillabel="true" fontcolor="${flowRunTheme.trueLabelColor}"]
             |$trueDummyUpId -> $firstTrueNodeId:n [id="${stmt.id}@${stmt.body.id}" ${edgeAttrs(firstTrueNodeId)}]
             |
             |$trueEdgeDOTs
@@ -434,7 +434,7 @@ class DotGenerator(function: Function, flowRunTheme: FlowRunTheme) {
             |## WHILE-FALSE
             |${stmt.id}:w -> $falseDummyUpId [id="${stmt.id}@${blockId}" ${edgeAttrs(
              falseDummyUpId
-           )} taillabel="false" fontcolor="red"]
+           )} taillabel="false" fontcolor="${flowRunTheme.falseLabelColor}"]
             |$falseDummyUpId -> $falseDummyDownId [id="${stmt.id}@${blockId}" ${edgeAttrs(falseDummyDownId)}]
             |$falseDummyDownId -> $endDummyDownId [id="${stmt.id}@${blockId}" ${edgeAttrs(endDummyDownId)}]
             |$endDummyDownId -> $nextStmtId [id="${stmt.id}@${blockId}" ${edgeAttrs(nextStmtId)}]
@@ -468,14 +468,14 @@ class DotGenerator(function: Function, flowRunTheme: FlowRunTheme) {
             |## DOWHILE-TRUE
             |${stmt.id}:e -> $trueDummyDownId [${edgeAttrs(
              trueDummyDownId
-           )} taillabel="true" fontcolor="forestgreen" labelangle=90]
+           )} taillabel="true" fontcolor="${flowRunTheme.trueLabelColor}" labelangle=90]
             |$trueDummyDownId -> $trueDummyUpId [${edgeAttrs(trueDummyUpId)}]
             |$trueDummyUpId -> ${doWhileEndId}:e [ ${edgeAttrs(stmt.id)}]
             |
             |## DOWHILE-FALSE
             |${stmt.id}:s -> $nextStmtId [id="${stmt.id}@${blockId}" ${edgeAttrs(
              nextStmtId
-           )} taillabel="false" fontcolor="red" labeldistance=2 labelangle=-80]
+           )} taillabel="false" fontcolor="${flowRunTheme.falseLabelColor}" labeldistance=2 labelangle=-80]
             |
             |""".stripMargin
 
@@ -505,7 +505,7 @@ class DotGenerator(function: Function, flowRunTheme: FlowRunTheme) {
         s"""|## FORLOOP-TRUE
             |${stmt.id}:e -> $trueDummyUpId [id="${stmt.id}@${stmt.body.id}" ${edgeAttrs(
              trueDummyUpId
-           )} taillabel="true" fontcolor="forestgreen"]
+           )} taillabel="true" fontcolor="${flowRunTheme.trueLabelColor}"]
             |$trueDummyUpId -> $firstTrueNodeId:n [id="${stmt.id}@${stmt.body.id}" ${edgeAttrs(firstTrueNodeId)}]
             |
             |$trueEdgeDOTs
@@ -518,7 +518,7 @@ class DotGenerator(function: Function, flowRunTheme: FlowRunTheme) {
             |## FORLOOP-FALSE
             |${stmt.id}:w -> $falseDummyUpId [id="${stmt.id}@${blockId}" ${edgeAttrs(
              falseDummyUpId
-           )} taillabel="false" fontcolor="red"]
+           )} taillabel="false" fontcolor="${flowRunTheme.falseLabelColor}"]
             |$falseDummyUpId -> $falseDummyDownId [id="${stmt.id}@${blockId}" ${edgeAttrs(falseDummyDownId)}]
             |$falseDummyDownId -> $endDummyDownId [id="${stmt.id}@${blockId}" ${edgeAttrs(endDummyDownId)}]
             |$endDummyDownId -> $nextStmtId [id="${stmt.id}@${blockId}" ${edgeAttrs(nextStmtId)}]
