@@ -41,9 +41,6 @@ window.addEventListener("load", () => {
 # JavaScript API
 
 Create the editor yourself when you want to load a program from somewhere, save it, or change the colors.
-This one saves every change in the browser: change something and reload the page.
-
-{{ example }}
 
 ## Code
 
@@ -56,6 +53,13 @@ This goes into a page that has the FlowRun files, see [Setup](/#setup).
 - `flowrun-manual` tells FlowRun not to fill this element by itself.
 - Wait for the `load` event, so that the FlowRun scripts are ready.
 - To save on your own server, send `editor.json()` with `fetch` in `onChange`.
+- Below the demo: all [arguments](#new-flowruneditorelement-theme-programjson-ondraw-onchange), [editor methods](#editor-methods) and [theme](#theme) options.
+
+## Demo
+
+This one saves every change in the browser: change something and reload the page.
+
+{{ example }}
 
 ## `new FlowRunEditor(element, theme, programJson, onDraw, onChange)`
 

@@ -36,9 +36,6 @@ layout: demo.html
 # Restricted
 
 For exercises: visitors finish the program that you started.
-Here they have to print the larger of two numbers, and they can't use loops.
-
-{{ example }}
 
 ## Code
 
@@ -60,3 +57,9 @@ and `.flowrun-paste-stmt` for pasting a copied statement.
 Hide them with CSS, and don't delete them from the `<template>`: the editor needs all of its elements to start.
 
 These limits guide people, but they are not a security feature. Anyone who knows the browser's developer tools can get around them, so check the submitted program if it matters.
+
+## Demo
+
+You have to print the larger of two numbers, and you can't use loops.
+
+{{ example }}
