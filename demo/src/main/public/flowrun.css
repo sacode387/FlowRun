@@ -599,7 +599,8 @@ pre[class*=language-].flowrun-code {
     opacity: 0.8;
 }
 
-.flowrun--hidden {
+.flowrun--hidden,
+.flowrun-instance button[class^="flowrun-btn"].flowrun--hidden {
     display: none;
 }
 

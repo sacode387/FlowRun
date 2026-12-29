@@ -1,8 +1,8 @@
 
-name: FlowRun Documentation
-description: FlowRun Documentation
+name: FlowRun standalone examples
+description: Use the open source FlowRun editor in your own web page
 
 categories:
   demos:
     label: Demos
-    description: FlowRun Demos
+    description: FlowRun standalone examples

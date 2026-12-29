@@ -29,6 +29,8 @@ package-lock.json
 
 _site/
 .flatmark-cache/
+# built by scripts/update-docs.sh
+docs/static/scripts/
 
 # git worktrees
 .worktrees/

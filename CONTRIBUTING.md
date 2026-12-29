@@ -18,6 +18,18 @@ Open `demo/target/web/public/main/index.html` manually
 or use VSCode Live Server  
 or any "live reload" server...
 
+## Standalone examples (GitHub Pages)
+
+The [examples site](https://sacode387.github.io/FlowRun/) is in `docs/`, built with [flatmark](https://github.com/sake92/flatmark).
+The Pages workflow builds the editor on every deploy, so its JS is not committed.
+
+To preview the site, build the editor first, and again whenever you change it:
+
+```shell
+./scripts/update-docs.sh
+flatmark serve -i docs
+```
+
 ## Code organization
 Project has 2 parts:
 - interpreter, which contains all of the logic for the editor/interpreter
