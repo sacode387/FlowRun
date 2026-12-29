@@ -32,8 +32,6 @@ layout: demo.html
 
 Put a program's JSON inside the element, and the editor opens it.
 
-{{ example }}
-
 ## Code
 
 ```html
@@ -55,3 +53,7 @@ This goes into a page that has the FlowRun files, see [Setup](/#setup).
 
 A page can have any number of `flowrun-instance` elements.
 Statement `id`s must be different across the whole page, so don't embed two copies of the same program unchanged.
+
+## Demo
+
+{{ example }}

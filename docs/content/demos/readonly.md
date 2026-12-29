@@ -45,8 +45,6 @@ layout: demo.html
 For articles, documentation and tutorials.
 Visitors can run the program, step through it, set breakpoints and look at every function, but they can't change it.
 
-{{ example }}
-
 ## Code
 
 Add the `flowrun-readonly` class to an [embedded program](/demos/embed.html):
@@ -58,3 +56,7 @@ Add the `flowrun-readonly` class to an [embedded program](/demos/embed.html):
 This goes into a page that has the FlowRun files, see [Setup](/#setup).
 
 Visitors can still download the program. To remove that button too, see [Hide buttons](/demos/layout.html#hide-buttons).
+
+## Demo
+
+{{ example }}

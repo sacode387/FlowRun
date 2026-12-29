@@ -61,10 +61,6 @@ The whole program is inside the link, in the part after `#`.
 Browsers don't send that part to the server, so nothing is stored and nobody needs an account.
 A teacher can prepare a program and send the link to the class.
 
-Try <a href="#program=dZFbS8QwEIX_yjKvVth6hT55Q1kQBYV9kUViO3aDbRLSyZZS-t-dpKXdCD41J2fmmzNpD7KADCqpfk4bV0MCStTIN-9B5Fp9yxKyHiqh-Aumo71W7DR73T6hutcFV5N1OCRQC6l8rRXtxlODnomTMsKyJrQNZB-7BMh4c6s5B1NJENaoyJs93FAX3DssQ--c9TOFIVn8B8wrYTGqOFsmj4uNgzaKsETrS5Wkraicv11HuEdtn7U2Ee6c1UHYl5Eox6yW-JwGVm6nIyrfk675-KWLzr_HQrn4f8fbppFlvOTl3xUOU1xWq5OVhGE3HOd-dWQcRYiruMsDsWVn_mlL9xuSs3GA6zDhFw">a link with a sample program</a>, or draw your own and copy its link.
-
-{{ example }}
-
 ## Code
 
 ```html
@@ -77,6 +73,12 @@ This goes into a page that has the FlowRun files, see [Setup](/#setup).
 - Everyone who opens the link gets their own copy. Their changes don't come back to you, unless they send you a new link.
 - Large programs make long links, and some chat and email apps cut them off.
 - Add `flowrun-readonly` or `flowrun-restricted` to the element to limit [what visitors can do](/#class-names).
+
+## Demo
+
+Try <a href="#program=dZFbS8QwEIX_yjKvVth6hT55Q1kQBYV9kUViO3aDbRLSyZZS-t-dpKXdCD41J2fmmzNpD7KADCqpfk4bV0MCStTIN-9B5Fp9yxKyHiqh-Aumo71W7DR73T6hutcFV5N1OCRQC6l8rRXtxlODnomTMsKyJrQNZB-7BMh4c6s5B1NJENaoyJs93FAX3DssQ--c9TOFIVn8B8wrYTGqOFsmj4uNgzaKsETrS5Wkraicv11HuEdtn7U2Ee6c1UHYl5Eox6yW-JwGVm6nIyrfk675-KWLzr_HQrn4f8fbppFlvOTl3xUOU1xWq5OVhGE3HOd-dWQcRYiruMsDsWVn_mlL9xuSs3GA6zDhFw">a link with a sample program</a>, or draw your own and copy its link.
+
+{{ example }}
 
 ## Show it inside another page
 

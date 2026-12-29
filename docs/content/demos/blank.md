@@ -9,9 +9,6 @@ layout: demo.html
 # Blank editor
 
 An empty element becomes an editor with an empty program.
-Click an arrow in the flowchart to add a statement, and click a statement to change it.
-
-{{ example }}
 
 ## Code
 
@@ -22,3 +19,9 @@ Click an arrow in the flowchart to add a statement, and click a statement to cha
 This goes into a page that has the FlowRun files, see [Setup](/#setup).
 
 The editor doesn't save anything by itself: use its download button, or [save from JavaScript](/demos/javascript.html).
+
+## Demo
+
+Click an arrow in the flowchart to add a statement, and click a statement to change it.
+
+{{ example }}
