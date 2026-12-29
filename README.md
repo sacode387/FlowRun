@@ -2,7 +2,9 @@
 
 Flowcharts you can run in your browser.
 
-**[Try it online →](https://sacode387.github.io/FlowRun/)**: standalone editor examples, including a blank editor and a read-only one.
+**[Standalone examples →](https://sacode387.github.io/FlowRun/)**: try the editor, and see how to put it in your own web page. No account or server needed.
+
+This repository is the open source editor. [flowrun.io](https://flowrun.io) is a separate hosted service built on it, with accounts and saved programs.
 
 ## Features
 
@@ -14,6 +16,18 @@ Flowcharts you can run in your browser.
 - Read-only mode for documentation and tutorials
 - Built-in (predefined) functions
 - Precise error reporting
+
+## Use it in your own page
+
+FlowRun is a set of HTML, CSS and JavaScript files. Get the [starter page](https://sacode387.github.io/FlowRun/starter.html), then pick what you need:
+
+- [Blank editor](https://sacode387.github.io/FlowRun/demos/blank.html)
+- [Embed a program](https://sacode387.github.io/FlowRun/demos/embed.html)
+- [Read-only](https://sacode387.github.io/FlowRun/demos/readonly.html): can be run, but not changed
+- [Restricted](https://sacode387.github.io/FlowRun/demos/restricted.html): exercises with a limited set of statements
+- [Panels and layout](https://sacode387.github.io/FlowRun/demos/layout.html)
+- [JavaScript API](https://sacode387.github.io/FlowRun/demos/javascript.html): load, save and style programs
+- [Open a program from a link](https://sacode387.github.io/FlowRun/demos/link.html): share a program inside the URL
 
 ## Language
 

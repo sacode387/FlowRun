@@ -1,0 +1,73 @@
+/* Styles of the example pages. You don't need this file to use FlowRun. */
+body {
+    max-width: 80rem;
+    margin: auto;
+    padding: 1rem;
+    font-family: system-ui, sans-serif;
+    line-height: 1.5;
+    color: #1e293b;
+    background-color: #f1fafd;
+}
+
+body > header {
+    display: flex;
+    justify-content: space-between;
+}
+
+a {
+    color: #015692;
+}
+
+h1, h2, h3 {
+    line-height: 1.2;
+}
+
+/* links next to headings */
+.flatmark-anchor {
+    text-decoration: none;
+    opacity: 0;
+}
+
+:is(h1, h2, h3):hover > .flatmark-anchor,
+.flatmark-anchor:focus {
+    opacity: 1;
+}
+
+:not(pre) > code {
+    font-size: 0.9em;
+    font-family: ui-monospace, Consolas, monospace;
+}
+
+.flowrun-instance {
+    height: 70vh;
+    margin: 1rem 0 2rem;
+    line-height: normal;
+}
+
+main > pre {
+    max-height: 32rem;
+    padding: 1rem;
+    overflow: auto;
+    border: 1px solid #cbd5e1;
+    border-radius: 0.25rem;
+    font-size: 0.85rem;
+    background-color: #fff;
+}
+
+table {
+    border-collapse: collapse;
+}
+
+main > table :is(th, td) {
+    padding: 0.4rem 0.75rem;
+    text-align: left;
+    vertical-align: top;
+    border: 1px solid #cbd5e1;
+}
+
+@media screen and (max-width: 599px) {
+    /* panels are stacked on small screens */
+    .flowrun-instance {
+        height: auto;
+    }
+}

@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My flowchart</title>
+
+    {% include "flowrun-styles.html" %}
+    <style>
+        /* the editor needs a height */
+        .flowrun-instance { height: 90vh; }
+    </style>
+</head>
+
+<body>
+    <!-- FlowRun: the editor's HTML, copied into every "flowrun-instance" -->
+    {% include "flowrun-template.html" %}
+
+    <!-- the editor appears here -->
+    <div class="flowrun-instance"></div>
+
+    {% include "flowrun-scripts.html" %}
+</body>
+
+</html>

@@ -7,10 +7,12 @@ import scalatags.JsDom.all.*
 import dev.sacode.flowrun.*
 
 @main def start(): Unit =
-  dom.window.onload = _ => {
+  // addEventListener, so that the host page can still use window.onload
+  dom.window.addEventListener("load", (_: dom.Event) => {
 
     val theme = FlowRunTheme.default.withFontName("Courier Prime")
-    val flowRunEditors = document.querySelectorAll(".flowrun-instance")
+    // "flowrun-manual" instances are mounted by the page's own JS, with `new FlowRunEditor(..)`
+    val flowRunEditors = document.querySelectorAll(".flowrun-instance:not(.flowrun-manual)")
     for elem <- flowRunEditors do
       val mountElem = elem.asInstanceOf[dom.html.Element]
       val flowRunEditor: FlowRunEditor = FlowRunEditor(
@@ -23,4 +25,4 @@ import dev.sacode.flowrun.*
         }
       )
     end for
-  }
+  })

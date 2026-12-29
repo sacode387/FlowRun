@@ -89,7 +89,7 @@ class FlowRunEditor(
   @JSExport
   val flowRunElements = FlowRunElements(mountElem) // needs to come after JSON resolving and template copying
   private val colorSchemeSelected = Option(theme).getOrElse(FlowRunTheme.default)
-  private val flowchartPresenter = FlowchartPresenter(programModel, flowRunElements, theme, flowrunChannel)
+  private val flowchartPresenter = FlowchartPresenter(programModel, flowRunElements, colorSchemeSelected, flowrunChannel)
   private var outputArea = OutputArea(interpreter, flowRunElements, flowrunChannel)
   private var codeArea = CodeArea(flowRunElements, programModel)
   codeArea.init()
