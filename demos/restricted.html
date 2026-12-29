@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Give a flowchart exercise, and limit which statements can be used">
+  <title>Restricted | FlowRun standalone examples</title>
+  <!-- FlowRun: styles -->
+  <link href="https://sacode387.github.io/FlowRun/vendor/prism.css" rel="stylesheet">
+  <link href="https://sacode387.github.io/FlowRun/vendor/material-icons.css" rel="stylesheet">
+  <link href="https://sacode387.github.io/FlowRun/vendor/toastify.min.css" rel="stylesheet">
+  <link href="https://sacode387.github.io/FlowRun/flowrun.css" rel="stylesheet">
+  <!-- the font used in flowcharts -->
+  <link href="https://fonts.googleapis.com/css2?family=Courier+Prime:wght@400;700&amp;display=swap" rel="stylesheet">
+  <link href="https://sacode387.github.io/FlowRun/examples.css" rel="stylesheet">
+ </head>
+ <body>
+  <header>
+   <a href="https://sacode387.github.io/FlowRun/">← All standalone examples</a> <a href="https://github.com/sacode387/FlowRun">GitHub</a>
+  </header>
+  <template id="flowrun-template">
+   <div class="flowrun-functions-list flowrun--panel">
+    <div class="flowrun-fun-chooser"></div>
+    <button class="flowrun-btn-fun-add" title="Add new function"> <span class="material-icons">add</span> </button>
+   </div>
+   <div class="flowrun-diagram flowrun--panel">
+    <div class="flowrun-draw-io-btns">
+     <button class="flowrun-btn-download" title="Download"> <span class="material-icons">file_download</span> </button> <button class="flowrun-btn-load" title="Load from file"> <span class="material-icons">file_upload</span> </button> <button class="flowrun-btn-copy-source" title="Copy Source"> <span class="material-icons">file_copy</span> </button> <button class="flowrun-btn-paste-source" title="Paste Source"> <span class="material-icons">content_paste</span> </button> <button class="flowrun-btn-copy-dot" title="Copy DOT"> <span class="material-icons">account_tree</span> </button>
+    </div>
+    <div class="flowrun-diagram-info">
+     <input class="flowrun-program-name flowrun--disabled" type="text"> <span>&nbsp;</span> <button class="flowrun-btn-config"><span class="material-icons">settings</span></button> <button class="flowrun-btn-zoom-reset"><span class="material-icons">zoom_out_map</span></button>
+    </div>
+    <div class="flowrun-draw-exec-btns">
+     <button class="flowrun-btn-undo" title="Undo (Ctrl/Cmd+Z)" aria-label="Undo"> <span class="material-icons">undo</span> </button> <button class="flowrun-btn-redo" title="Redo (Ctrl/Cmd+Shift+Z or Ctrl+Y)" aria-label="Redo"> <span class="material-icons">redo</span> </button> <button class="flowrun-btn-run" title="Run"> <span class="material-icons">play_arrow</span> </button> <button class="flowrun-btn-run-step" title="Run Step By Step"> <span class="material-icons">skip_next</span> </button> <button class="flowrun-btn-breakpoint" title="Select an executable statement, then toggle its temporary breakpoint" aria-label="Toggle breakpoint"> <span class="material-icons">fiber_manual_record</span> </button> <button class="flowrun-btn-stop flowrun--disabled" title="Stop"> <span class="material-icons">stop</span> </button>
+    </div>
+    <div class="flowrun-draw"></div>
+    <div class="flowrun-debug-vars"></div>
+   </div>
+   <div class="flowrun-output flowrun--panel">
+    <div class="flowrun-scratchpad">
+     <div class="flowrun-output-statement"></div>
+     <div class="flowrun-output-syntax"></div>
+     <div class="flowrun-output-runtime"></div>
+    </div>
+    <button class="flowrun-btn-clear-output" title="Clear Output"> <span class="material-icons">clear</span> </button>
+   </div>
+   <div class="flowrun-gen-code flowrun--panel line-numbers">
+    <pre class="flowrun-code"></pre>
+    <div class="flowrun-gen-code-btns">
+     <button class="flowrun-btn-copy-gencode" title="Copy Generated Code"> <span class="material-icons">code</span> </button> <select class="flowrun-gencode-lang"></select>
+    </div>
+   </div>
+   <!-- this whole div will be deleted -->
+   <div class="flowrun-template-transient">
+    <button class="flowrun-btn-fun-delete" title="Delete function"> <span class="material-icons">remove</span> </button> <button class="flowrun-btn-duplicate-fun" title="Duplicate function (calls keep their original targets)" aria-label="Duplicate function"> <span class="material-icons">content_copy</span> </button> <button class="flowrun-btn-fun-add-param" title="Add new parameter"> <span class="material-icons">add</span> </button> <button class="flowrun-btn-fun-delete-param" title="Delete parameter"> <span class="material-icons">remove</span> </button> <select class="flowrun-input-select"></select> <input class="flowrun-input-text" type="text" size="10"> <input type="radio" class="flowrun-input-radio"> <input type="checkbox" class="flowrun-input-checkbox"> <button class="flowrun-btn-enter"> <span class="material-icons">input</span> Enter</button>
+   </div>
+   <!-- context menus -->
+   <div class="flowrun-edge-context-menu flowrun-context-menu">
+    <button class="flowrun-paste-stmt"> <span class="material-icons">content_paste</span> Paste</button> <button class="flowrun-add-declare"> <span class="material-icons">post_add</span> Declare</button> <button class="flowrun-add-assign"> <span class="material-icons">sync_alt</span> Assign</button> <button class="flowrun-add-input"> <span class="material-icons">keyboard</span> Input</button> <button class="flowrun-add-output"> <span class="material-icons">desktop_windows</span> Output</button> <button class="flowrun-add-if"> <span class="material-icons">call_split</span> If</button> <button class="flowrun-add-while"> <span class="material-icons">repeat</span> While</button> <button class="flowrun-add-do-while"> <span class="material-icons">repeat</span> Do While</button> <button class="flowrun-add-for"> <span class="material-icons">repeat</span> For loop</button> <button class="flowrun-add-call"> <span class="material-icons">call</span> Call</button> <button class="flowrun-add-comment"> <span class="material-icons">comment</span> Comment</button>
+   </div>
+   <div class="flowrun-node-context-menu flowrun-context-menu">
+    <button class="flowrun-copy-stmt"> <span class="material-icons">content_copy</span> Copy</button> <button class="flowrun-delete"> <span class="material-icons">remove</span> Delete</button>
+   </div>
+   <dialog class="flowrun-config">
+    <button class="flowrun-btn-config-close"><span class="material-icons">close</span></button>
+    <div class="flowrun-config-layout">
+     <label> <input class="flowrun-cb-show-functions" type="checkbox"> Show functions </label> <label> <input class="flowrun-cb-show-gen-code" type="checkbox"> Show generated code </label> <label> <input class="flowrun-cb-show-debug-vars" type="checkbox"> Show debug variables </label> <label> <input class="flowrun-cb-show-io-btns" type="checkbox"> Show import/export buttons </label> <label> <input class="flowrun-cb-use-input-prompt" type="checkbox"> Use input prompt </label> <label> <input class="flowrun-cb-echo-entered-value" type="checkbox"> Echo entered value </label>
+    </div>
+   </dialog>
+  </template>
+  <main>
+   <h1 id="restricted">Restricted<a href="#restricted" class="flatmark-anchor" aria-label="Anchor"> 🔗</a></h1>
+   <p>For exercises: visitors finish the program that you started. Here they have to print the larger of two numbers, and they can't use loops.</p>
+   <style>
+  /* no loops in the "add statement" menu, and no pasting */
+  .flowrun-context-menu > .flowrun-add-while,
+  .flowrun-context-menu > .flowrun-add-do-while,
+  .flowrun-context-menu > .flowrun-add-for,
+  .flowrun-context-menu > .flowrun-paste-stmt {
+    display: none;
+  }
+</style>
+   <div class="flowrun-instance flowrun-restricted flowrun--hidden">{ "id": "restricted-larger", "name": "Larger number", "config": { "lang": "java" }, "main": { "rawId": "main", "name": "main", "parameters": [], "tpe": "Void", "statements": [ { "@type": "Begin", "id": "restricted_1" }, { "@type": "Comment", "id": "restricted_2", "text": "TODO: print the larger number" }, { "@type": "Declare", "id": "restricted_3", "name": "a", "tpe": "Integer" }, { "@type": "Declare", "id": "restricted_4", "name": "b", "tpe": "Integer" }, { "@type": "Input", "id": "restricted_5", "name": "a" }, { "@type": "Input", "id": "restricted_6", "name": "b" }, { "@type": "Return", "id": "restricted_7" } ] } }</div>
+   <h2 id="code">Code<a href="#code" class="flatmark-anchor" aria-label="Anchor"> 🔗</a></h2>
+   <pre><code class="language-html hljs language-xml" data-highlighted="yes"><span class="hljs-tag">&lt;<span class="hljs-name">style</span>&gt;</span><span class="language-css">
+  <span class="hljs-comment">/* no loops in the "add statement" menu, and no pasting */</span>
+  <span class="hljs-selector-class">.flowrun-context-menu</span> &gt; <span class="hljs-selector-class">.flowrun-add-while</span>,
+  <span class="hljs-selector-class">.flowrun-context-menu</span> &gt; <span class="hljs-selector-class">.flowrun-add-do-while</span>,
+  <span class="hljs-selector-class">.flowrun-context-menu</span> &gt; <span class="hljs-selector-class">.flowrun-add-for</span>,
+  <span class="hljs-selector-class">.flowrun-context-menu</span> &gt; <span class="hljs-selector-class">.flowrun-paste-stmt</span> {
+    <span class="hljs-attribute">display</span>: none;
+  }
+</span><span class="hljs-tag">&lt;/<span class="hljs-name">style</span>&gt;</span>
+<span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">class</span>=<span class="hljs-string">"flowrun-instance flowrun-restricted flowrun--hidden"</span>&gt;</span>
+{
+  "id": "restricted-larger",
+  "name": "Larger number",
+  "config": { "lang": "java" },
+  "main": {
+    "rawId": "main", "name": "main", "parameters": [], "tpe": "Void",
+    "statements": [
+      { "@type": "Begin", "id": "restricted_1" },
+      { "@type": "Comment", "id": "restricted_2", "text": "TODO: print the larger number" },
+      { "@type": "Declare", "id": "restricted_3", "name": "a", "tpe": "Integer" },
+      { "@type": "Declare", "id": "restricted_4", "name": "b", "tpe": "Integer" },
+      { "@type": "Input", "id": "restricted_5", "name": "a" },
+      { "@type": "Input", "id": "restricted_6", "name": "b" },
+      { "@type": "Return", "id": "restricted_7" }
+    ]
+  }
+}
+<span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
+</code></pre>
+   <p>This goes into a page that has the FlowRun files, see <a href="https://sacode387.github.io/FlowRun/#setup">Setup</a>.</p>
+   <ul>
+    <li><code>flowrun-restricted</code> removes the <strong>Load from file</strong> and <strong>Paste Source</strong> buttons, so the program can be changed but not replaced.</li>
+    <li>The CSS hides statements from the menu that opens when you click an arrow. The menu is shared, so this applies to every editor on the page.</li>
+   </ul>
+   <h2 id="statements-you-can-hide">Statements you can hide<a href="#statements-you-can-hide" class="flatmark-anchor" aria-label="Anchor"> 🔗</a></h2>
+   <p><code>.flowrun-add-declare</code>, <code>.flowrun-add-assign</code>, <code>.flowrun-add-input</code>, <code>.flowrun-add-output</code>, <code>.flowrun-add-if</code>, <code>.flowrun-add-while</code>, <code>.flowrun-add-do-while</code>, <code>.flowrun-add-for</code>, <code>.flowrun-add-call</code>, <code>.flowrun-add-comment</code>, and <code>.flowrun-paste-stmt</code> for pasting a copied statement.</p>
+   <p>Hide them with CSS, and don't delete them from the <code>&lt;template&gt;</code>: the editor needs all of its elements to start.</p>
+   <p>These limits guide people, but they are not a security feature. Anyone who knows the browser's developer tools can get around them, so check the submitted program if it matters.</p>
+  </main>
+  <!-- FlowRun: scripts, in this order, at the end of the body -->
+  <script src="https://sacode387.github.io/FlowRun/vendor/graphviz.umd.js"></script>
+  <script src="https://sacode387.github.io/FlowRun/vendor/d3.min.js"></script>
+  <script src="https://sacode387.github.io/FlowRun/vendor/d3-graphviz.min.js"></script>
+  <script src="https://sacode387.github.io/FlowRun/vendor/prism.js"></script>
+  <script src="https://sacode387.github.io/FlowRun/vendor/toastify-js.js"></script>
+  <script src="https://sacode387.github.io/FlowRun/scripts/main.js"></script>
+ </body>
+</html>

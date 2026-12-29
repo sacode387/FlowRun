@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="en">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Share a FlowRun program as a link, with the whole program inside the URL">
+  <title>Open a program from a link | FlowRun standalone examples</title>
+  <!-- FlowRun: styles -->
+  <link href="https://sacode387.github.io/FlowRun/vendor/prism.css" rel="stylesheet">
+  <link href="https://sacode387.github.io/FlowRun/vendor/material-icons.css" rel="stylesheet">
+  <link href="https://sacode387.github.io/FlowRun/vendor/toastify.min.css" rel="stylesheet">
+  <link href="https://sacode387.github.io/FlowRun/flowrun.css" rel="stylesheet">
+  <!-- the font used in flowcharts -->
+  <link href="https://fonts.googleapis.com/css2?family=Courier+Prime:wght@400;700&amp;display=swap" rel="stylesheet">
+  <link href="https://sacode387.github.io/FlowRun/examples.css" rel="stylesheet">
+ </head>
+ <body>
+  <header>
+   <a href="https://sacode387.github.io/FlowRun/">← All standalone examples</a> <a href="https://github.com/sacode387/FlowRun">GitHub</a>
+  </header>
+  <template id="flowrun-template">
+   <div class="flowrun-functions-list flowrun--panel">
+    <div class="flowrun-fun-chooser"></div>
+    <button class="flowrun-btn-fun-add" title="Add new function"> <span class="material-icons">add</span> </button>
+   </div>
+   <div class="flowrun-diagram flowrun--panel">
+    <div class="flowrun-draw-io-btns">
+     <button class="flowrun-btn-download" title="Download"> <span class="material-icons">file_download</span> </button> <button class="flowrun-btn-load" title="Load from file"> <span class="material-icons">file_upload</span> </button> <button class="flowrun-btn-copy-source" title="Copy Source"> <span class="material-icons">file_copy</span> </button> <button class="flowrun-btn-paste-source" title="Paste Source"> <span class="material-icons">content_paste</span> </button> <button class="flowrun-btn-copy-dot" title="Copy DOT"> <span class="material-icons">account_tree</span> </button>
+    </div>
+    <div class="flowrun-diagram-info">
+     <input class="flowrun-program-name flowrun--disabled" type="text"> <span>&nbsp;</span> <button class="flowrun-btn-config"><span class="material-icons">settings</span></button> <button class="flowrun-btn-zoom-reset"><span class="material-icons">zoom_out_map</span></button>
+    </div>
+    <div class="flowrun-draw-exec-btns">
+     <button class="flowrun-btn-undo" title="Undo (Ctrl/Cmd+Z)" aria-label="Undo"> <span class="material-icons">undo</span> </button> <button class="flowrun-btn-redo" title="Redo (Ctrl/Cmd+Shift+Z or Ctrl+Y)" aria-label="Redo"> <span class="material-icons">redo</span> </button> <button class="flowrun-btn-run" title="Run"> <span class="material-icons">play_arrow</span> </button> <button class="flowrun-btn-run-step" title="Run Step By Step"> <span class="material-icons">skip_next</span> </button> <button class="flowrun-btn-breakpoint" title="Select an executable statement, then toggle its temporary breakpoint" aria-label="Toggle breakpoint"> <span class="material-icons">fiber_manual_record</span> </button> <button class="flowrun-btn-stop flowrun--disabled" title="Stop"> <span class="material-icons">stop</span> </button>
+    </div>
+    <div class="flowrun-draw"></div>
+    <div class="flowrun-debug-vars"></div>
+   </div>
+   <div class="flowrun-output flowrun--panel">
+    <div class="flowrun-scratchpad">
+     <div class="flowrun-output-statement"></div>
+     <div class="flowrun-output-syntax"></div>
+     <div class="flowrun-output-runtime"></div>
+    </div>
+    <button class="flowrun-btn-clear-output" title="Clear Output"> <span class="material-icons">clear</span> </button>
+   </div>
+   <div class="flowrun-gen-code flowrun--panel line-numbers">
+    <pre class="flowrun-code"></pre>
+    <div class="flowrun-gen-code-btns">
+     <button class="flowrun-btn-copy-gencode" title="Copy Generated Code"> <span class="material-icons">code</span> </button> <select class="flowrun-gencode-lang"></select>
+    </div>
+   </div>
+   <!-- this whole div will be deleted -->
+   <div class="flowrun-template-transient">
+    <button class="flowrun-btn-fun-delete" title="Delete function"> <span class="material-icons">remove</span> </button> <button class="flowrun-btn-duplicate-fun" title="Duplicate function (calls keep their original targets)" aria-label="Duplicate function"> <span class="material-icons">content_copy</span> </button> <button class="flowrun-btn-fun-add-param" title="Add new parameter"> <span class="material-icons">add</span> </button> <button class="flowrun-btn-fun-delete-param" title="Delete parameter"> <span class="material-icons">remove</span> </button> <select class="flowrun-input-select"></select> <input class="flowrun-input-text" type="text" size="10"> <input type="radio" class="flowrun-input-radio"> <input type="checkbox" class="flowrun-input-checkbox"> <button class="flowrun-btn-enter"> <span class="material-icons">input</span> Enter</button>
+   </div>
+   <!-- context menus -->
+   <div class="flowrun-edge-context-menu flowrun-context-menu">
+    <button class="flowrun-paste-stmt"> <span class="material-icons">content_paste</span> Paste</button> <button class="flowrun-add-declare"> <span class="material-icons">post_add</span> Declare</button> <button class="flowrun-add-assign"> <span class="material-icons">sync_alt</span> Assign</button> <button class="flowrun-add-input"> <span class="material-icons">keyboard</span> Input</button> <button class="flowrun-add-output"> <span class="material-icons">desktop_windows</span> Output</button> <button class="flowrun-add-if"> <span class="material-icons">call_split</span> If</button> <button class="flowrun-add-while"> <span class="material-icons">repeat</span> While</button> <button class="flowrun-add-do-while"> <span class="material-icons">repeat</span> Do While</button> <button class="flowrun-add-for"> <span class="material-icons">repeat</span> For loop</button> <button class="flowrun-add-call"> <span class="material-icons">call</span> Call</button> <button class="flowrun-add-comment"> <span class="material-icons">comment</span> Comment</button>
+   </div>
+   <div class="flowrun-node-context-menu flowrun-context-menu">
+    <button class="flowrun-copy-stmt"> <span class="material-icons">content_copy</span> Copy</button> <button class="flowrun-delete"> <span class="material-icons">remove</span> Delete</button>
+   </div>
+   <dialog class="flowrun-config">
+    <button class="flowrun-btn-config-close"><span class="material-icons">close</span></button>
+    <div class="flowrun-config-layout">
+     <label> <input class="flowrun-cb-show-functions" type="checkbox"> Show functions </label> <label> <input class="flowrun-cb-show-gen-code" type="checkbox"> Show generated code </label> <label> <input class="flowrun-cb-show-debug-vars" type="checkbox"> Show debug variables </label> <label> <input class="flowrun-cb-show-io-btns" type="checkbox"> Show import/export buttons </label> <label> <input class="flowrun-cb-use-input-prompt" type="checkbox"> Use input prompt </label> <label> <input class="flowrun-cb-echo-entered-value" type="checkbox"> Echo entered value </label>
+    </div>
+   </dialog>
+  </template>
+  <main>
+   <h1 id="open-a-program-from-a-link">Open a program from a link<a href="#open-a-program-from-a-link" class="flatmark-anchor" aria-label="Anchor"> 🔗</a></h1>
+   <p>The whole program is inside the link, in the part after <code>#</code>. Browsers don't send that part to the server, so nothing is stored and nobody needs an account. A teacher can prepare a program and send the link to the class.</p>
+   <p>Try <a href="#program=dZFbS8QwEIX_yjKvVth6hT55Q1kQBYV9kUViO3aDbRLSyZZS-t-dpKXdCD41J2fmmzNpD7KADCqpfk4bV0MCStTIN-9B5Fp9yxKyHiqh-Aumo71W7DR73T6hutcFV5N1OCRQC6l8rRXtxlODnomTMsKyJrQNZB-7BMh4c6s5B1NJENaoyJs93FAX3DssQ--c9TOFIVn8B8wrYTGqOFsmj4uNgzaKsETrS5Wkraicv11HuEdtn7U2Ee6c1UHYl5Eox6yW-JwGVm6nIyrfk675-KWLzr_HQrn4f8fbppFlvOTl3xUOU1xWq5OVhGE3HOd-dWQcRYiruMsDsWVn_mlL9xuSs3GA6zDhFw">a link with a sample program</a>, or draw your own and copy its link.</p>
+   <p><button id="copy-link">Copy link to this program</button> <span id="message" role="status"></span></p>
+   <div id="linked-editor" class="flowrun-instance flowrun-manual"></div>
+   <script>
+// JSON text -> compressed, URL-safe text
+async function encodeProgram(json) {
+  const compressed = new Blob([json]).stream().pipeThrough(new CompressionStream("deflate-raw"));
+  const bytes = new Uint8Array(await new Response(compressed).arrayBuffer());
+  const binary = Array.from(bytes, b => String.fromCharCode(b)).join("");
+  return btoa(binary).replaceAll("+", "-").replaceAll("/", "_").replaceAll("=", "");
+}
+
+// and back
+async function decodeProgram(text) {
+  const binary = atob(text.replaceAll("-", "+").replaceAll("_", "/"));
+  const bytes = Uint8Array.from(binary, c => c.charCodeAt(0));
+  const json = new Blob([bytes]).stream().pipeThrough(new DecompressionStream("deflate-raw"));
+  return new Response(json).text();
+}
+
+window.addEventListener("load", async () => {
+  const element = document.getElementById("linked-editor");
+  const message = document.getElementById("message");
+  const theme = FlowRunThemeObj.default.withFontName("Courier Prime");
+  let editor;
+
+  try {
+    const encoded = new URLSearchParams(location.hash.slice(1)).get("program");
+    const json = encoded ? await decodeProgram(encoded) : null;
+    editor = new FlowRunEditor(element, theme, json);
+  } catch (error) {
+    message.textContent = "The link does not contain a valid program.";
+    element.textContent = "";
+    editor = new FlowRunEditor(element, theme);
+  }
+
+  document.getElementById("copy-link").onclick = async () => {
+    const url = new URL(location.href);
+    url.hash = "program=" + await encodeProgram(editor.json());
+    await navigator.clipboard.writeText(url.href);
+    message.textContent = "Link copied.";
+  };
+});
+
+// opening another link in the same tab only changes the part after #
+window.addEventListener("hashchange", () => location.reload());
+</script>
+   <h2 id="code">Code<a href="#code" class="flatmark-anchor" aria-label="Anchor"> 🔗</a></h2>
+   <pre><code class="language-html hljs language-xml" data-highlighted="yes"><span class="hljs-tag">&lt;<span class="hljs-name">p</span>&gt;</span>
+  <span class="hljs-tag">&lt;<span class="hljs-name">button</span> <span class="hljs-attr">id</span>=<span class="hljs-string">"copy-link"</span>&gt;</span>Copy link to this program<span class="hljs-tag">&lt;/<span class="hljs-name">button</span>&gt;</span>
+  <span class="hljs-tag">&lt;<span class="hljs-name">span</span> <span class="hljs-attr">id</span>=<span class="hljs-string">"message"</span> <span class="hljs-attr">role</span>=<span class="hljs-string">"status"</span>&gt;</span><span class="hljs-tag">&lt;/<span class="hljs-name">span</span>&gt;</span>
+<span class="hljs-tag">&lt;/<span class="hljs-name">p</span>&gt;</span>
+<span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">id</span>=<span class="hljs-string">"linked-editor"</span> <span class="hljs-attr">class</span>=<span class="hljs-string">"flowrun-instance flowrun-manual"</span>&gt;</span><span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
+
+<span class="hljs-tag">&lt;<span class="hljs-name">script</span>&gt;</span><span class="language-javascript">
+<span class="hljs-comment">// JSON text -&gt; compressed, URL-safe text</span>
+<span class="hljs-keyword">async</span> <span class="hljs-keyword">function</span> <span class="hljs-title function_">encodeProgram</span>(<span class="hljs-params">json</span>) {
+  <span class="hljs-keyword">const</span> compressed = <span class="hljs-keyword">new</span> <span class="hljs-title class_">Blob</span>([json]).<span class="hljs-title function_">stream</span>().<span class="hljs-title function_">pipeThrough</span>(<span class="hljs-keyword">new</span> <span class="hljs-title class_">CompressionStream</span>(<span class="hljs-string">"deflate-raw"</span>));
+  <span class="hljs-keyword">const</span> bytes = <span class="hljs-keyword">new</span> <span class="hljs-title class_">Uint8Array</span>(<span class="hljs-keyword">await</span> <span class="hljs-keyword">new</span> <span class="hljs-title class_">Response</span>(compressed).<span class="hljs-title function_">arrayBuffer</span>());
+  <span class="hljs-keyword">const</span> binary = <span class="hljs-title class_">Array</span>.<span class="hljs-title function_">from</span>(bytes, <span class="hljs-function"><span class="hljs-params">b</span> =&gt;</span> <span class="hljs-title class_">String</span>.<span class="hljs-title function_">fromCharCode</span>(b)).<span class="hljs-title function_">join</span>(<span class="hljs-string">""</span>);
+  <span class="hljs-keyword">return</span> <span class="hljs-title function_">btoa</span>(binary).<span class="hljs-title function_">replaceAll</span>(<span class="hljs-string">"+"</span>, <span class="hljs-string">"-"</span>).<span class="hljs-title function_">replaceAll</span>(<span class="hljs-string">"/"</span>, <span class="hljs-string">"_"</span>).<span class="hljs-title function_">replaceAll</span>(<span class="hljs-string">"="</span>, <span class="hljs-string">""</span>);
+}
+
+<span class="hljs-comment">// and back</span>
+<span class="hljs-keyword">async</span> <span class="hljs-keyword">function</span> <span class="hljs-title function_">decodeProgram</span>(<span class="hljs-params">text</span>) {
+  <span class="hljs-keyword">const</span> binary = <span class="hljs-title function_">atob</span>(text.<span class="hljs-title function_">replaceAll</span>(<span class="hljs-string">"-"</span>, <span class="hljs-string">"+"</span>).<span class="hljs-title function_">replaceAll</span>(<span class="hljs-string">"_"</span>, <span class="hljs-string">"/"</span>));
+  <span class="hljs-keyword">const</span> bytes = <span class="hljs-title class_">Uint8Array</span>.<span class="hljs-title function_">from</span>(binary, <span class="hljs-function"><span class="hljs-params">c</span> =&gt;</span> c.<span class="hljs-title function_">charCodeAt</span>(<span class="hljs-number">0</span>));
+  <span class="hljs-keyword">const</span> json = <span class="hljs-keyword">new</span> <span class="hljs-title class_">Blob</span>([bytes]).<span class="hljs-title function_">stream</span>().<span class="hljs-title function_">pipeThrough</span>(<span class="hljs-keyword">new</span> <span class="hljs-title class_">DecompressionStream</span>(<span class="hljs-string">"deflate-raw"</span>));
+  <span class="hljs-keyword">return</span> <span class="hljs-keyword">new</span> <span class="hljs-title class_">Response</span>(json).<span class="hljs-title function_">text</span>();
+}
+
+<span class="hljs-variable language_">window</span>.<span class="hljs-title function_">addEventListener</span>(<span class="hljs-string">"load"</span>, <span class="hljs-title function_">async</span> () =&gt; {
+  <span class="hljs-keyword">const</span> element = <span class="hljs-variable language_">document</span>.<span class="hljs-title function_">getElementById</span>(<span class="hljs-string">"linked-editor"</span>);
+  <span class="hljs-keyword">const</span> message = <span class="hljs-variable language_">document</span>.<span class="hljs-title function_">getElementById</span>(<span class="hljs-string">"message"</span>);
+  <span class="hljs-keyword">const</span> theme = <span class="hljs-title class_">FlowRunThemeObj</span>.<span class="hljs-property">default</span>.<span class="hljs-title function_">withFontName</span>(<span class="hljs-string">"Courier Prime"</span>);
+  <span class="hljs-keyword">let</span> editor;
+
+  <span class="hljs-keyword">try</span> {
+    <span class="hljs-keyword">const</span> encoded = <span class="hljs-keyword">new</span> <span class="hljs-title class_">URLSearchParams</span>(location.<span class="hljs-property">hash</span>.<span class="hljs-title function_">slice</span>(<span class="hljs-number">1</span>)).<span class="hljs-title function_">get</span>(<span class="hljs-string">"program"</span>);
+    <span class="hljs-keyword">const</span> json = encoded ? <span class="hljs-keyword">await</span> <span class="hljs-title function_">decodeProgram</span>(encoded) : <span class="hljs-literal">null</span>;
+    editor = <span class="hljs-keyword">new</span> <span class="hljs-title class_">FlowRunEditor</span>(element, theme, json);
+  } <span class="hljs-keyword">catch</span> (error) {
+    message.<span class="hljs-property">textContent</span> = <span class="hljs-string">"The link does not contain a valid program."</span>;
+    element.<span class="hljs-property">textContent</span> = <span class="hljs-string">""</span>;
+    editor = <span class="hljs-keyword">new</span> <span class="hljs-title class_">FlowRunEditor</span>(element, theme);
+  }
+
+  <span class="hljs-variable language_">document</span>.<span class="hljs-title function_">getElementById</span>(<span class="hljs-string">"copy-link"</span>).<span class="hljs-property">onclick</span> = <span class="hljs-title function_">async</span> () =&gt; {
+    <span class="hljs-keyword">const</span> url = <span class="hljs-keyword">new</span> <span class="hljs-title function_">URL</span>(location.<span class="hljs-property">href</span>);
+    url.<span class="hljs-property">hash</span> = <span class="hljs-string">"program="</span> + <span class="hljs-keyword">await</span> <span class="hljs-title function_">encodeProgram</span>(editor.<span class="hljs-title function_">json</span>());
+    <span class="hljs-keyword">await</span> navigator.<span class="hljs-property">clipboard</span>.<span class="hljs-title function_">writeText</span>(url.<span class="hljs-property">href</span>);
+    message.<span class="hljs-property">textContent</span> = <span class="hljs-string">"Link copied."</span>;
+  };
+});
+
+<span class="hljs-comment">// opening another link in the same tab only changes the part after #</span>
+<span class="hljs-variable language_">window</span>.<span class="hljs-title function_">addEventListener</span>(<span class="hljs-string">"hashchange"</span>, <span class="hljs-function">() =&gt;</span> location.<span class="hljs-title function_">reload</span>());
+</span><span class="hljs-tag">&lt;/<span class="hljs-name">script</span>&gt;</span>
+</code></pre>
+   <p>This goes into a page that has the FlowRun files, see <a href="https://sacode387.github.io/FlowRun/#setup">Setup</a>.</p>
+   <ul>
+    <li>The program is JSON, compressed with raw deflate and written as base64url. Another program can make these links too, in any language that has those two.</li>
+    <li>Everyone who opens the link gets their own copy. Their changes don't come back to you, unless they send you a new link.</li>
+    <li>Large programs make long links, and some chat and email apps cut them off.</li>
+    <li>Add <code>flowrun-readonly</code> or <code>flowrun-restricted</code> to the element to limit <a href="https://sacode387.github.io/FlowRun/#class-names">what visitors can do</a>.</li>
+   </ul>
+   <h2 id="show-it-inside-another-page">Show it inside another page<a href="#show-it-inside-another-page" class="flatmark-anchor" aria-label="Anchor"> 🔗</a></h2>
+   <p>With a page like this one on your site, any other page can show a program in a frame, without the FlowRun files:</p>
+   <pre><code class="language-html hljs language-xml" data-highlighted="yes"><span class="hljs-tag">&lt;<span class="hljs-name">iframe</span> <span class="hljs-attr">src</span>=<span class="hljs-string">"https://example.com/flowchart.html#program=..."</span>
+        <span class="hljs-attr">width</span>=<span class="hljs-string">"100%"</span> <span class="hljs-attr">height</span>=<span class="hljs-string">"700"</span>
+        <span class="hljs-attr">allow</span>=<span class="hljs-string">"clipboard-read; clipboard-write"</span>&gt;</span><span class="hljs-tag">&lt;/<span class="hljs-name">iframe</span>&gt;</span>
+</code></pre>
+   <p><code>allow</code> is needed for the copy and paste buttons.</p>
+  </main>
+  <!-- FlowRun: scripts, in this order, at the end of the body -->
+  <script src="https://sacode387.github.io/FlowRun/vendor/graphviz.umd.js"></script>
+  <script src="https://sacode387.github.io/FlowRun/vendor/d3.min.js"></script>
+  <script src="https://sacode387.github.io/FlowRun/vendor/d3-graphviz.min.js"></script>
+  <script src="https://sacode387.github.io/FlowRun/vendor/prism.js"></script>
+  <script src="https://sacode387.github.io/FlowRun/vendor/toastify-js.js"></script>
+  <script src="https://sacode387.github.io/FlowRun/scripts/main.js"></script>
+ </body>
+</html>

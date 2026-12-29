@@ -2,16 +2,22 @@
 <html lang="en">
  <head>
   <meta charset="UTF-8">
-  <meta http-equiv="X-UA-Compatible" content="IE=edge">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>FlowRun</title>
+  <meta name="description" content="Show a flowchart that can be run, but not changed">
+  <title>Read-only | FlowRun standalone examples</title>
+  <!-- FlowRun: styles -->
   <link href="https://sacode387.github.io/FlowRun/vendor/prism.css" rel="stylesheet">
   <link href="https://sacode387.github.io/FlowRun/vendor/material-icons.css" rel="stylesheet">
-  <link href="https://sacode387.github.io/FlowRun/vendor/toastify.min.css" rel="stylesheet" type="text/css">
-  <link href="https://sacode387.github.io/FlowRun/flowrun.css" rel="stylesheet" type="text/css">
-  <link href="https://sacode387.github.io/FlowRun/main.css" rel="stylesheet" type="text/css">
+  <link href="https://sacode387.github.io/FlowRun/vendor/toastify.min.css" rel="stylesheet">
+  <link href="https://sacode387.github.io/FlowRun/flowrun.css" rel="stylesheet">
+  <!-- the font used in flowcharts -->
+  <link href="https://fonts.googleapis.com/css2?family=Courier+Prime:wght@400;700&amp;display=swap" rel="stylesheet">
+  <link href="https://sacode387.github.io/FlowRun/examples.css" rel="stylesheet">
  </head>
  <body>
+  <header>
+   <a href="https://sacode387.github.io/FlowRun/">← All standalone examples</a> <a href="https://github.com/sacode387/FlowRun">GitHub</a>
+  </header>
   <template id="flowrun-template">
    <div class="flowrun-functions-list flowrun--panel">
     <div class="flowrun-fun-chooser"></div>
@@ -62,15 +68,56 @@
     </div>
    </dialog>
   </template>
-  <h1 id="readonly-editor">ReadOnly Editor<a href="#readonly-editor" class="flatmark-anchor" aria-label="Anchor"> 🔗</a></h1>
-  <div class="flowrun-instance flowrun-readonly flowrun--hidden ">{"id":"id_2680a766_5e3f_43c9_90da_f1e651fc3099","version":"0.1", "name":"ReadOnly","config":{"lang":"scala","showFunctions":true,"showGenCode":true},"main":{"rawId":"main","name":"main","parameters":[],"tpe":"Void","statements":[{"id":"id_87498624_665e_4bd4_ba04_718ac78142a2","@type":"Begin"},{"id":"id_51583a96_edb9_448b_b482_71a9bd8f1624","value":"fib(16)","@type":"Output", "newline": true},{"id":"id_a90ebc25_f9d7_4f36_aa9c_2c8cbb0148ea","maybeValue":null,"@type":"Return"}]},"functions":[{"rawId":"id_3ab18ee6_a2ca_4f61_bd44_0e775335b003","name":"fib","parameters":[{"id":"03049558-c257-420c-aca0-ec0ab9d379ea","name":"n","tpe":"Integer"}],"tpe":"Integer","statements":[{"id":"id_34908360_84e7_4a54_984f_d2784d05deef","@type":"Begin"},{"id":"id_3f36a122_d09c_4733_83d8_7f249fdafa1c","name":"a","tpe":"Integer","initValue":"0","@type":"Declare"},{"id":"id_33033dc0_fdc4_4008_9a50_33edf1642f85","name":"b","tpe":"Integer","initValue":"1","@type":"Declare"},{"id":"id_da88bdb6_c907_4b5c_9f87_f4314e56e6c7","name":"res","tpe":"Integer","initValue":null,"@type":"Declare"},{"id":"id_fc6ab968_021b_48c0_b054_98d0c646ebea","condition":"n &gt; 1","body":{"id":"id_f020a924_da55_4ad7_a235_1b7580ed4141","statements":[{"id":"id_1e1a3b3e_af6f_4ff8_aaa2_b77e8ff755cf","name":"res","value":"a+b","@type":"Assign"},{"id":"id_73f85b36_f964_4af0_9e43_d65fe435b6a6","name":"a","value":"b","@type":"Assign"},{"id":"id_3caffff1_f870_410f_85a6_0c651bb68b95","name":"b","value":"res","@type":"Assign"},{"id":"id_4e81bf27_b791_4a99_bc7e_4de870dedec2","name":"n","value":"n-1","@type":"Assign"}]},"@type":"While"},{"id":"id_67acb368_4b37_4e31_aeea_f168f03526d3","maybeValue":"res","@type":"Return"}]}]}</div>
-  <!-- graphviz -->
+  <main>
+   <h1 id="read-only">Read-only<a href="#read-only" class="flatmark-anchor" aria-label="Anchor"> 🔗</a></h1>
+   <p>For articles, documentation and tutorials. Visitors can run the program, step through it, set breakpoints and look at every function, but they can't change it.</p>
+   <div class="flowrun-instance flowrun-readonly flowrun--hidden">{ "id": "readonly-fibonacci", "name": "Fibonacci", "config": { "lang": "scala", "showFunctions": true, "showGenCode": true }, "main": { "rawId": "main", "name": "main", "parameters": [], "tpe": "Void", "statements": [ { "@type": "Begin", "id": "readonly_1" }, { "@type": "Output", "id": "readonly_2", "value": "fib(16)", "newline": true }, { "@type": "Return", "id": "readonly_3" } ] }, "functions": [{ "rawId": "readonly_fib", "name": "fib", "tpe": "Integer", "parameters": [{ "id": "readonly_n", "name": "n", "tpe": "Integer" }], "statements": [ { "@type": "Begin", "id": "readonly_4" }, { "@type": "Declare", "id": "readonly_5", "name": "a", "tpe": "Integer", "initValue": "0" }, { "@type": "Declare", "id": "readonly_6", "name": "b", "tpe": "Integer", "initValue": "1" }, { "@type": "Declare", "id": "readonly_7", "name": "res", "tpe": "Integer", "initValue": "n" }, { "@type": "While", "id": "readonly_8", "condition": "n &gt; 1", "body": { "id": "readonly_9", "statements": [ { "@type": "Assign", "id": "readonly_10", "name": "res", "value": "a + b" }, { "@type": "Assign", "id": "readonly_11", "name": "a", "value": "b" }, { "@type": "Assign", "id": "readonly_12", "name": "b", "value": "res" }, { "@type": "Assign", "id": "readonly_13", "name": "n", "value": "n - 1" } ] } }, { "@type": "Return", "id": "readonly_14", "maybeValue": "res" } ] }] }</div>
+   <h2 id="code">Code<a href="#code" class="flatmark-anchor" aria-label="Anchor"> 🔗</a></h2>
+   <p>Add the <code>flowrun-readonly</code> class to an <a href="https://sacode387.github.io/FlowRun/demos/embed.html">embedded program</a>:</p>
+   <pre><code class="language-html hljs language-xml" data-highlighted="yes"><span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">class</span>=<span class="hljs-string">"flowrun-instance flowrun-readonly flowrun--hidden"</span>&gt;</span>
+{
+  "id": "readonly-fibonacci",
+  "name": "Fibonacci",
+  "config": { "lang": "scala", "showFunctions": true, "showGenCode": true },
+  "main": {
+    "rawId": "main", "name": "main", "parameters": [], "tpe": "Void",
+    "statements": [
+      { "@type": "Begin", "id": "readonly_1" },
+      { "@type": "Output", "id": "readonly_2", "value": "fib(16)", "newline": true },
+      { "@type": "Return", "id": "readonly_3" }
+    ]
+  },
+  "functions": [{
+    "rawId": "readonly_fib", "name": "fib", "tpe": "Integer",
+    "parameters": [{ "id": "readonly_n", "name": "n", "tpe": "Integer" }],
+    "statements": [
+      { "@type": "Begin", "id": "readonly_4" },
+      { "@type": "Declare", "id": "readonly_5", "name": "a", "tpe": "Integer", "initValue": "0" },
+      { "@type": "Declare", "id": "readonly_6", "name": "b", "tpe": "Integer", "initValue": "1" },
+      { "@type": "Declare", "id": "readonly_7", "name": "res", "tpe": "Integer", "initValue": "n" },
+      { "@type": "While", "id": "readonly_8", "condition": "n <span class="hljs-symbol">&amp;gt;</span> 1", "body": {
+        "id": "readonly_9",
+        "statements": [
+          { "@type": "Assign", "id": "readonly_10", "name": "res", "value": "a + b" },
+          { "@type": "Assign", "id": "readonly_11", "name": "a", "value": "b" },
+          { "@type": "Assign", "id": "readonly_12", "name": "b", "value": "res" },
+          { "@type": "Assign", "id": "readonly_13", "name": "n", "value": "n - 1" }
+        ]
+      } },
+      { "@type": "Return", "id": "readonly_14", "maybeValue": "res" }
+    ]
+  }]
+}
+<span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
+</code></pre>
+   <p>This goes into a page that has the FlowRun files, see <a href="https://sacode387.github.io/FlowRun/#setup">Setup</a>.</p>
+   <p>Visitors can still download the program. To remove that button too, see <a href="https://sacode387.github.io/FlowRun/demos/layout.html#hide-buttons">Hide buttons</a>.</p>
+  </main>
+  <!-- FlowRun: scripts, in this order, at the end of the body -->
   <script src="https://sacode387.github.io/FlowRun/vendor/graphviz.umd.js"></script>
   <script src="https://sacode387.github.io/FlowRun/vendor/d3.min.js"></script>
   <script src="https://sacode387.github.io/FlowRun/vendor/d3-graphviz.min.js"></script>
-  <!-- highlight code -->
   <script src="https://sacode387.github.io/FlowRun/vendor/prism.js"></script>
-  <!-- popups -->
   <script src="https://sacode387.github.io/FlowRun/vendor/toastify-js.js"></script>
   <script src="https://sacode387.github.io/FlowRun/scripts/main.js"></script>
  </body>

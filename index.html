@@ -4,18 +4,18 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="color-scheme" content="light dark">
-  <meta name="description" content="">
-  <title>Untitled | FlowRun Documentation</title>
+  <meta name="description" content="Use the open source FlowRun flowchart editor in your own web page, without flowrun.io">
+  <title>Standalone examples | FlowRun standalone examples</title>
   <link rel="canonical" href="https://sacode387.github.io/FlowRun/index.html">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Untitled">
-  <meta property="og:description" content="FlowRun Documentation">
+  <meta property="og:title" content="Standalone examples">
+  <meta property="og:description" content="Use the open source FlowRun flowchart editor in your own web page, without flowrun.io">
   <meta property="og:url" content="https://sacode387.github.io/FlowRun/index.html">
-  <meta property="og:site_name" content="FlowRun Documentation">
+  <meta property="og:site_name" content="FlowRun standalone examples">
   <meta property="og:locale" content="en">
   <meta name="twitter:card" content="summary">
-  <meta name="twitter:title" content="Untitled">
-  <meta name="twitter:description" content="FlowRun Documentation">
+  <meta name="twitter:title" content="Standalone examples">
+  <meta name="twitter:description" content="Use the open source FlowRun flowchart editor in your own web page, without flowrun.io">
   <link rel="shortcut icon" href="https://sacode387.github.io/FlowRun/images/favicon.png" type="image/png">
   <link href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.1/styles/a11y-dark.min.css" media="(prefers-color-scheme: dark)" rel="stylesheet">
   <link href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.1/styles/a11y-light.min.css" media="(prefers-color-scheme: light), (prefers-color-scheme: no-preference)" rel="stylesheet">
@@ -29,7 +29,7 @@
  <body>
   <header class="pico container">
    <nav aria-label="Main navigation">
-    <a href="https://sacode387.github.io/FlowRun/">FlowRun Documentation</a>
+    <a href="https://sacode387.github.io/FlowRun/">FlowRun standalone examples</a>
     <div></div>
     <form action="https://sacode387.github.io/FlowRun/search/results.html" method="get" role="search">
      <input name="q" type="search" placeholder="Search" aria-label="Search this site">
@@ -46,18 +46,147 @@ for (const link of document.querySelectorAll('body > header > nav > div > a')) {
   <main class="pico container">
    <div>
     <div class="content">
-     <aside>
-      <nav>
+     <h1 id="flowrun-standalone-examples">FlowRun standalone examples<a href="#flowrun-standalone-examples" class="flatmark-anchor" aria-label="Anchor"> 🔗</a></h1>
+     <p>FlowRun is a flowchart editor that runs in the browser. You can put it in <strong>your own web page</strong> with some HTML, CSS and JavaScript files.</p>
+     <p>The pages here use only those files. They don't use <a href="https://flowrun.io">flowrun.io</a>, which is a separate hosted service with accounts and saved programs. There is no account and no server: programs run in the visitor's browser, and they are not uploaded anywhere.</p>
+     <h2 id="examples">Examples<a href="#examples" class="flatmark-anchor" aria-label="Anchor"> 🔗</a></h2>
+     <p>Every example is live, and shows the exact code it uses.</p>
+     <table>
+      <thead>
+       <tr>
+        <th>I want to...</th>
+        <th>Example</th>
+       </tr>
+      </thead>
+      <tbody>
+       <tr>
+        <td>let people draw a flowchart from scratch</td>
+        <td><a href="https://sacode387.github.io/FlowRun/demos/blank.html">Blank editor</a></td>
+       </tr>
+       <tr>
+        <td>put my own program in a page</td>
+        <td><a href="https://sacode387.github.io/FlowRun/demos/embed.html">Embed a program</a></td>
+       </tr>
+       <tr>
+        <td>show a program that can be run, but not changed</td>
+        <td><a href="https://sacode387.github.io/FlowRun/demos/readonly.html">Read-only</a></td>
+       </tr>
+       <tr>
+        <td>give an exercise, and limit what can be used</td>
+        <td><a href="https://sacode387.github.io/FlowRun/demos/restricted.html">Restricted</a></td>
+       </tr>
+       <tr>
+        <td>choose which panels are visible</td>
+        <td><a href="https://sacode387.github.io/FlowRun/demos/layout.html">Panels and layout</a></td>
+       </tr>
+       <tr>
+        <td>load, save and style programs from my own code</td>
+        <td><a href="https://sacode387.github.io/FlowRun/demos/javascript.html">JavaScript API</a></td>
+       </tr>
+       <tr>
+        <td>share a program as a link</td>
+        <td><a href="https://sacode387.github.io/FlowRun/demos/link.html">Open a program from a link</a></td>
+       </tr>
+      </tbody>
+     </table>
+     <h2 id="setup">Setup<a href="#setup" class="flatmark-anchor" aria-label="Anchor"> 🔗</a></h2>
+     <p>Start from the <a href="https://sacode387.github.io/FlowRun/starter.html">starter page</a>: a complete page with a blank editor. <a href="https://sacode387.github.io/FlowRun/starter.html" download="flowrun-starter.html">Download it</a>, open it in your browser, and then change it by following the examples.</p>
+     <p>A page needs three things:</p>
+     <ol>
+      <li>the FlowRun <strong>styles and scripts</strong></li>
+      <li>the <code>&lt;template id="flowrun-template"&gt;</code> element, which holds the HTML of the editor. Copy it from the starter page</li>
+      <li>a <code>&lt;div class="flowrun-instance"&gt;&lt;/div&gt;</code> with a height, wherever you want an editor</li>
+     </ol>
+     <p>When the page loads, FlowRun fills every <code>flowrun-instance</code> with an editor.</p>
+     <h2 id="host-the-files-yourself">Host the files yourself<a href="#host-the-files-yourself" class="flatmark-anchor" aria-label="Anchor"> 🔗</a></h2>
+     <p>The starter page loads FlowRun from this site, which is handy for trying it out. These files change whenever FlowRun does, so for a real page copy them to your own site. Save each of these, and keep the folders as they are:</p>
+     <table>
+      <thead>
+       <tr>
+        <th>File</th>
+        <th>Purpose</th>
+       </tr>
+      </thead>
+      <tbody>
+       <tr>
+        <td><a href="https://sacode387.github.io/FlowRun/scripts/main.js"><code>scripts/main.js</code></a></td>
+        <td>FlowRun itself</td>
+       </tr>
+       <tr>
+        <td><a href="https://sacode387.github.io/FlowRun/flowrun.css"><code>flowrun.css</code></a></td>
+        <td>editor styles; colors are CSS variables at the top</td>
+       </tr>
+       <tr>
+        <td><a href="https://sacode387.github.io/FlowRun/vendor/graphviz.umd.js"><code>vendor/graphviz.umd.js</code></a>, <a href="https://sacode387.github.io/FlowRun/vendor/d3.min.js"><code>vendor/d3.min.js</code></a>, <a href="https://sacode387.github.io/FlowRun/vendor/d3-graphviz.min.js"><code>vendor/d3-graphviz.min.js</code></a></td>
+        <td>flowchart drawing</td>
+       </tr>
+       <tr>
+        <td><a href="https://sacode387.github.io/FlowRun/vendor/prism.js"><code>vendor/prism.js</code></a>, <a href="https://sacode387.github.io/FlowRun/vendor/prism.css"><code>vendor/prism.css</code></a></td>
+        <td>highlighting of generated code</td>
+       </tr>
+       <tr>
+        <td><a href="https://sacode387.github.io/FlowRun/vendor/toastify-js.js"><code>vendor/toastify-js.js</code></a>, <a href="https://sacode387.github.io/FlowRun/vendor/toastify.min.css"><code>vendor/toastify.min.css</code></a></td>
+        <td>popup messages</td>
+       </tr>
+       <tr>
+        <td><a href="https://sacode387.github.io/FlowRun/vendor/material-icons.css"><code>vendor/material-icons.css</code></a>, <a href="https://sacode387.github.io/FlowRun/vendor/materialicons.woff2"><code>vendor/materialicons.woff2</code></a></td>
+        <td>button icons</td>
+       </tr>
+      </tbody>
+     </table>
+     <p>Take the <code>&lt;template&gt;</code> from the starter page at the same time as <code>main.js</code>, because they have to match.</p>
+     <h2 id="class-names">Class names<a href="#class-names" class="flatmark-anchor" aria-label="Anchor"> 🔗</a></h2>
+     <p>Add these to the <code>flowrun-instance</code> element:</p>
+     <table>
+      <thead>
+       <tr>
+        <th>Class</th>
+        <th>Effect</th>
+       </tr>
+      </thead>
+      <tbody>
+       <tr>
+        <td><code>flowrun-readonly</code></td>
+        <td>the program can be run, but not changed</td>
+       </tr>
+       <tr>
+        <td><code>flowrun-restricted</code></td>
+        <td>the program can be changed, but not replaced with another one</td>
+       </tr>
+       <tr>
+        <td><code>flowrun-layout-...</code></td>
+        <td>a fixed set of panels, see <a href="https://sacode387.github.io/FlowRun/demos/layout.html">Panels and layout</a></td>
+       </tr>
+       <tr>
+        <td><code>flowrun--hidden</code></td>
+        <td>hides the program's JSON until the editor is ready</td>
+       </tr>
+       <tr>
+        <td><code>flowrun-manual</code></td>
+        <td>FlowRun skips this element, so you can create the editor <a href="https://sacode387.github.io/FlowRun/demos/javascript.html">from JavaScript</a></td>
+       </tr>
+      </tbody>
+     </table>
+    </div>
+    <aside aria-label="On this page">
+     <details open>
+      <summary>On this page</summary>
+      <nav aria-label="Table of contents">
        <ul>
-        <li><a href="https://sacode387.github.io/FlowRun/demos/blank.html">Blank Editor</a></li>
-        <li><a href="https://sacode387.github.io/FlowRun/demos/readonly.html">ReadOnly Editor</a></li>
+        <li><a href="#flowrun-standalone-examples">FlowRun standalone examples</a>
+         <ul>
+          <li><a href="#examples">Examples</a></li>
+          <li><a href="#setup">Setup</a></li>
+          <li><a href="#host-the-files-yourself">Host the files yourself</a></li>
+          <li><a href="#class-names">Class names</a></li>
+         </ul></li>
        </ul>
       </nav>
-     </aside>
-    </div>
+     </details>
+    </aside>
    </div>
   </main>
-  <footer class="pico container">FlowRun Documentation | FlowRun Documentation</footer>
+  <footer class="pico container">FlowRun standalone examples | Use the open source FlowRun editor in your own web page</footer>
   <script>
 if (window.matchMedia('(max-width: 850px)').matches) {
     document.querySelectorAll('body > main > div > aside > details').forEach(details => { details.open = false; });

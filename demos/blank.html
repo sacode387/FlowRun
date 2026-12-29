@@ -2,16 +2,22 @@
 <html lang="en">
  <head>
   <meta charset="UTF-8">
-  <meta http-equiv="X-UA-Compatible" content="IE=edge">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>FlowRun</title>
+  <meta name="description" content="An empty FlowRun editor in your own page">
+  <title>Blank editor | FlowRun standalone examples</title>
+  <!-- FlowRun: styles -->
   <link href="https://sacode387.github.io/FlowRun/vendor/prism.css" rel="stylesheet">
   <link href="https://sacode387.github.io/FlowRun/vendor/material-icons.css" rel="stylesheet">
-  <link href="https://sacode387.github.io/FlowRun/vendor/toastify.min.css" rel="stylesheet" type="text/css">
-  <link href="https://sacode387.github.io/FlowRun/flowrun.css" rel="stylesheet" type="text/css">
-  <link href="https://sacode387.github.io/FlowRun/main.css" rel="stylesheet" type="text/css">
+  <link href="https://sacode387.github.io/FlowRun/vendor/toastify.min.css" rel="stylesheet">
+  <link href="https://sacode387.github.io/FlowRun/flowrun.css" rel="stylesheet">
+  <!-- the font used in flowcharts -->
+  <link href="https://fonts.googleapis.com/css2?family=Courier+Prime:wght@400;700&amp;display=swap" rel="stylesheet">
+  <link href="https://sacode387.github.io/FlowRun/examples.css" rel="stylesheet">
  </head>
  <body>
+  <header>
+   <a href="https://sacode387.github.io/FlowRun/">← All standalone examples</a> <a href="https://github.com/sacode387/FlowRun">GitHub</a>
+  </header>
   <template id="flowrun-template">
    <div class="flowrun-functions-list flowrun--panel">
     <div class="flowrun-fun-chooser"></div>
@@ -62,15 +68,21 @@
     </div>
    </dialog>
   </template>
-  <h1 id="blank-editor">Blank Editor<a href="#blank-editor" class="flatmark-anchor" aria-label="Anchor"> 🔗</a></h1>
-  <div class="flowrun-instance"></div>
-  <!-- graphviz -->
+  <main>
+   <h1 id="blank-editor">Blank editor<a href="#blank-editor" class="flatmark-anchor" aria-label="Anchor"> 🔗</a></h1>
+   <p>An empty element becomes an editor with an empty program. Click an arrow in the flowchart to add a statement, and click a statement to change it.</p>
+   <div class="flowrun-instance"></div>
+   <h2 id="code">Code<a href="#code" class="flatmark-anchor" aria-label="Anchor"> 🔗</a></h2>
+   <pre><code class="language-html hljs language-xml" data-highlighted="yes"><span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">class</span>=<span class="hljs-string">"flowrun-instance"</span>&gt;</span><span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
+</code></pre>
+   <p>This goes into a page that has the FlowRun files, see <a href="https://sacode387.github.io/FlowRun/#setup">Setup</a>.</p>
+   <p>The editor doesn't save anything by itself: use its download button, or <a href="https://sacode387.github.io/FlowRun/demos/javascript.html">save from JavaScript</a>.</p>
+  </main>
+  <!-- FlowRun: scripts, in this order, at the end of the body -->
   <script src="https://sacode387.github.io/FlowRun/vendor/graphviz.umd.js"></script>
   <script src="https://sacode387.github.io/FlowRun/vendor/d3.min.js"></script>
   <script src="https://sacode387.github.io/FlowRun/vendor/d3-graphviz.min.js"></script>
-  <!-- highlight code -->
   <script src="https://sacode387.github.io/FlowRun/vendor/prism.js"></script>
-  <!-- popups -->
   <script src="https://sacode387.github.io/FlowRun/vendor/toastify-js.js"></script>
   <script src="https://sacode387.github.io/FlowRun/scripts/main.js"></script>
  </body>
