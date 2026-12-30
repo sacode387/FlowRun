@@ -70,36 +70,7 @@
   </template>
   <main>
    <h1 id="javascript-api">JavaScript API<a href="#javascript-api" class="flatmark-anchor" aria-label="Anchor"> 🔗</a></h1>
-   <p>Create the editor yourself when you want to load a program from somewhere, save it, or change the colors. This one saves every change in the browser: change something and reload the page.</p>
-   <p><button id="reset">Start over</button> <span id="status"></span></p>
-   <div id="my-editor" class="flowrun-instance flowrun-manual"></div>
-   <script>
-window.addEventListener("load", () => {
-  const storageKey = "flowrun-example-program";
-
-  const theme = FlowRunThemeObj.default
-    .withFontName("Courier Prime")
-    .withLoopNode(new FlowRunColor("#fde2e4", "#d43627", "#7a0d03")); // fill, border, text
-
-  function onChange(editor) {
-    localStorage.setItem(storageKey, editor.json());
-    document.getElementById("status").textContent = `Saved "${editor.name()}" in this browser.`;
-  }
-
-  new FlowRunEditor(
-    document.getElementById("my-editor"),
-    theme,
-    localStorage.getItem(storageKey), // null opens an empty program
-    null,
-    onChange
-  );
-
-  document.getElementById("reset").onclick = () => {
-    localStorage.removeItem(storageKey);
-    location.reload();
-  };
-});
-</script>
+   <p>Create the editor yourself when you want to load a program from somewhere, save it, or change the colors.</p>
    <h2 id="code">Code<a href="#code" class="flatmark-anchor" aria-label="Anchor"> 🔗</a></h2>
    <pre><code class="language-html hljs language-xml" data-highlighted="yes"><span class="hljs-tag">&lt;<span class="hljs-name">p</span>&gt;</span>
   <span class="hljs-tag">&lt;<span class="hljs-name">button</span> <span class="hljs-attr">id</span>=<span class="hljs-string">"reset"</span>&gt;</span>Start over<span class="hljs-tag">&lt;/<span class="hljs-name">button</span>&gt;</span>
@@ -140,7 +111,39 @@ window.addEventListener("load", () => {
     <li><code>flowrun-manual</code> tells FlowRun not to fill this element by itself.</li>
     <li>Wait for the <code>load</code> event, so that the FlowRun scripts are ready.</li>
     <li>To save on your own server, send <code>editor.json()</code> with <code>fetch</code> in <code>onChange</code>.</li>
+    <li>Below the demo: all <a href="#new-flowruneditorelement-theme-programjson-ondraw-onchange">arguments</a>, <a href="#editor-methods">editor methods</a> and <a href="#theme">theme</a> options.</li>
    </ul>
+   <h2 id="demo">Demo<a href="#demo" class="flatmark-anchor" aria-label="Anchor"> 🔗</a></h2>
+   <p>This one saves every change in the browser: change something and reload the page.</p>
+   <p><button id="reset">Start over</button> <span id="status"></span></p>
+   <div id="my-editor" class="flowrun-instance flowrun-manual"></div>
+   <script>
+window.addEventListener("load", () => {
+  const storageKey = "flowrun-example-program";
+
+  const theme = FlowRunThemeObj.default
+    .withFontName("Courier Prime")
+    .withLoopNode(new FlowRunColor("#fde2e4", "#d43627", "#7a0d03")); // fill, border, text
+
+  function onChange(editor) {
+    localStorage.setItem(storageKey, editor.json());
+    document.getElementById("status").textContent = `Saved "${editor.name()}" in this browser.`;
+  }
+
+  new FlowRunEditor(
+    document.getElementById("my-editor"),
+    theme,
+    localStorage.getItem(storageKey), // null opens an empty program
+    null,
+    onChange
+  );
+
+  document.getElementById("reset").onclick = () => {
+    localStorage.removeItem(storageKey);
+    location.reload();
+  };
+});
+</script>
    <h2 id="new-flowruneditorelement-theme-programjson-ondraw-onchange"><code>new FlowRunEditor(element, theme, programJson, onDraw, onChange)</code><a href="#new-flowruneditorelement-theme-programjson-ondraw-onchange" class="flatmark-anchor" aria-label="Anchor"> 🔗</a></h2>
    <p>Only <code>element</code> is required. Pass <code>null</code> for anything you want to skip.</p>
    <table>

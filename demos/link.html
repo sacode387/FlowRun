@@ -71,53 +71,6 @@
   <main>
    <h1 id="open-a-program-from-a-link">Open a program from a link<a href="#open-a-program-from-a-link" class="flatmark-anchor" aria-label="Anchor"> 🔗</a></h1>
    <p>The whole program is inside the link, in the part after <code>#</code>. Browsers don't send that part to the server, so nothing is stored and nobody needs an account. A teacher can prepare a program and send the link to the class.</p>
-   <p>Try <a href="#program=dZFbS8QwEIX_yjKvVth6hT55Q1kQBYV9kUViO3aDbRLSyZZS-t-dpKXdCD41J2fmmzNpD7KADCqpfk4bV0MCStTIN-9B5Fp9yxKyHiqh-Aumo71W7DR73T6hutcFV5N1OCRQC6l8rRXtxlODnomTMsKyJrQNZB-7BMh4c6s5B1NJENaoyJs93FAX3DssQ--c9TOFIVn8B8wrYTGqOFsmj4uNgzaKsETrS5Wkraicv11HuEdtn7U2Ee6c1UHYl5Eox6yW-JwGVm6nIyrfk675-KWLzr_HQrn4f8fbppFlvOTl3xUOU1xWq5OVhGE3HOd-dWQcRYiruMsDsWVn_mlL9xuSs3GA6zDhFw">a link with a sample program</a>, or draw your own and copy its link.</p>
-   <p><button id="copy-link">Copy link to this program</button> <span id="message" role="status"></span></p>
-   <div id="linked-editor" class="flowrun-instance flowrun-manual"></div>
-   <script>
-// JSON text -> compressed, URL-safe text
-async function encodeProgram(json) {
-  const compressed = new Blob([json]).stream().pipeThrough(new CompressionStream("deflate-raw"));
-  const bytes = new Uint8Array(await new Response(compressed).arrayBuffer());
-  const binary = Array.from(bytes, b => String.fromCharCode(b)).join("");
-  return btoa(binary).replaceAll("+", "-").replaceAll("/", "_").replaceAll("=", "");
-}
-
-// and back
-async function decodeProgram(text) {
-  const binary = atob(text.replaceAll("-", "+").replaceAll("_", "/"));
-  const bytes = Uint8Array.from(binary, c => c.charCodeAt(0));
-  const json = new Blob([bytes]).stream().pipeThrough(new DecompressionStream("deflate-raw"));
-  return new Response(json).text();
-}
-
-window.addEventListener("load", async () => {
-  const element = document.getElementById("linked-editor");
-  const message = document.getElementById("message");
-  const theme = FlowRunThemeObj.default.withFontName("Courier Prime");
-  let editor;
-
-  try {
-    const encoded = new URLSearchParams(location.hash.slice(1)).get("program");
-    const json = encoded ? await decodeProgram(encoded) : null;
-    editor = new FlowRunEditor(element, theme, json);
-  } catch (error) {
-    message.textContent = "The link does not contain a valid program.";
-    element.textContent = "";
-    editor = new FlowRunEditor(element, theme);
-  }
-
-  document.getElementById("copy-link").onclick = async () => {
-    const url = new URL(location.href);
-    url.hash = "program=" + await encodeProgram(editor.json());
-    await navigator.clipboard.writeText(url.href);
-    message.textContent = "Link copied.";
-  };
-});
-
-// opening another link in the same tab only changes the part after #
-window.addEventListener("hashchange", () => location.reload());
-</script>
    <h2 id="code">Code<a href="#code" class="flatmark-anchor" aria-label="Anchor"> 🔗</a></h2>
    <pre><code class="language-html hljs language-xml" data-highlighted="yes"><span class="hljs-tag">&lt;<span class="hljs-name">p</span>&gt;</span>
   <span class="hljs-tag">&lt;<span class="hljs-name">button</span> <span class="hljs-attr">id</span>=<span class="hljs-string">"copy-link"</span>&gt;</span>Copy link to this program<span class="hljs-tag">&lt;/<span class="hljs-name">button</span>&gt;</span>
@@ -177,6 +130,54 @@ window.addEventListener("hashchange", () => location.reload());
     <li>Large programs make long links, and some chat and email apps cut them off.</li>
     <li>Add <code>flowrun-readonly</code> or <code>flowrun-restricted</code> to the element to limit <a href="https://sacode387.github.io/FlowRun/#class-names">what visitors can do</a>.</li>
    </ul>
+   <h2 id="demo">Demo<a href="#demo" class="flatmark-anchor" aria-label="Anchor"> 🔗</a></h2>
+   <p>Try <a href="#program=dZFbS8QwEIX_yjKvVth6hT55Q1kQBYV9kUViO3aDbRLSyZZS-t-dpKXdCD41J2fmmzNpD7KADCqpfk4bV0MCStTIN-9B5Fp9yxKyHiqh-Aumo71W7DR73T6hutcFV5N1OCRQC6l8rRXtxlODnomTMsKyJrQNZB-7BMh4c6s5B1NJENaoyJs93FAX3DssQ--c9TOFIVn8B8wrYTGqOFsmj4uNgzaKsETrS5Wkraicv11HuEdtn7U2Ee6c1UHYl5Eox6yW-JwGVm6nIyrfk675-KWLzr_HQrn4f8fbppFlvOTl3xUOU1xWq5OVhGE3HOd-dWQcRYiruMsDsWVn_mlL9xuSs3GA6zDhFw">a link with a sample program</a>, or draw your own and copy its link.</p>
+   <p><button id="copy-link">Copy link to this program</button> <span id="message" role="status"></span></p>
+   <div id="linked-editor" class="flowrun-instance flowrun-manual"></div>
+   <script>
+// JSON text -> compressed, URL-safe text
+async function encodeProgram(json) {
+  const compressed = new Blob([json]).stream().pipeThrough(new CompressionStream("deflate-raw"));
+  const bytes = new Uint8Array(await new Response(compressed).arrayBuffer());
+  const binary = Array.from(bytes, b => String.fromCharCode(b)).join("");
+  return btoa(binary).replaceAll("+", "-").replaceAll("/", "_").replaceAll("=", "");
+}
+
+// and back
+async function decodeProgram(text) {
+  const binary = atob(text.replaceAll("-", "+").replaceAll("_", "/"));
+  const bytes = Uint8Array.from(binary, c => c.charCodeAt(0));
+  const json = new Blob([bytes]).stream().pipeThrough(new DecompressionStream("deflate-raw"));
+  return new Response(json).text();
+}
+
+window.addEventListener("load", async () => {
+  const element = document.getElementById("linked-editor");
+  const message = document.getElementById("message");
+  const theme = FlowRunThemeObj.default.withFontName("Courier Prime");
+  let editor;
+
+  try {
+    const encoded = new URLSearchParams(location.hash.slice(1)).get("program");
+    const json = encoded ? await decodeProgram(encoded) : null;
+    editor = new FlowRunEditor(element, theme, json);
+  } catch (error) {
+    message.textContent = "The link does not contain a valid program.";
+    element.textContent = "";
+    editor = new FlowRunEditor(element, theme);
+  }
+
+  document.getElementById("copy-link").onclick = async () => {
+    const url = new URL(location.href);
+    url.hash = "program=" + await encodeProgram(editor.json());
+    await navigator.clipboard.writeText(url.href);
+    message.textContent = "Link copied.";
+  };
+});
+
+// opening another link in the same tab only changes the part after #
+window.addEventListener("hashchange", () => location.reload());
+</script>
    <h2 id="show-it-inside-another-page">Show it inside another page<a href="#show-it-inside-another-page" class="flatmark-anchor" aria-label="Anchor"> 🔗</a></h2>
    <p>With a page like this one on your site, any other page can show a program in a frame, without the FlowRun files:</p>
    <pre><code class="language-html hljs language-xml" data-highlighted="yes"><span class="hljs-tag">&lt;<span class="hljs-name">iframe</span> <span class="hljs-attr">src</span>=<span class="hljs-string">"https://example.com/flowchart.html#program=..."</span>

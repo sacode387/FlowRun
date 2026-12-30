@@ -5825,26 +5825,26 @@ $p.zB = (function() {
 $p.a5F = (function() {
   return this.aX.T.bn;
 });
+$p.revision = (function() {
+  return this.a5F();
+});
 Object.defineProperty($p, "flowRunElements", ({
   "get": (function() {
     return this.a1;
   }),
   "configurable": true
 }));
+$p.funDOT = (function() {
+  return this.vU();
+});
 $p.codeText = (function() {
   return this.zB();
-});
-$p.name = (function() {
-  return this.a4b();
 });
 $p.json = (function() {
   return this.Fp();
 });
-$p.revision = (function() {
-  return this.a5F();
-});
-$p.funDOT = (function() {
-  return this.vU();
+$p.name = (function() {
+  return this.a4b();
 });
 var $d_Ldev_sacode_flowrun_FlowRunEditor = new $TypeData().i($c_Ldev_sacode_flowrun_FlowRunEditor, "dev.sacode.flowrun.FlowRunEditor", ({
   hi: 1
@@ -5978,21 +5978,9 @@ $p.WR = (function() {
 $p.WQ = (function() {
   return this.Bi.cloneNode(true);
 });
-Object.defineProperty($p, "runButton", ({
+Object.defineProperty($p, "debugVariables", ({
   "get": (function() {
-    return this.r6;
-  }),
-  "configurable": true
-}));
-Object.defineProperty($p, "syntaxOutput", ({
-  "get": (function() {
-    return this.oy;
-  }),
-  "configurable": true
-}));
-Object.defineProperty($p, "addFunButton", ({
-  "get": (function() {
-    return this.wP;
+    return this.n9;
   }),
   "configurable": true
 }));
@@ -6002,162 +5990,9 @@ Object.defineProperty($p, "functionsChooser", ({
   }),
   "configurable": true
 }));
-Object.defineProperty($p, "codeLang", ({
-  "get": (function() {
-    return this.ox;
-  }),
-  "configurable": true
-}));
-Object.defineProperty($p, "mountElem", ({
-  "get": (function() {
-    return this.r5;
-  }),
-  "configurable": true
-}));
-Object.defineProperty($p, "echoEnteredValueCheckbox", ({
-  "get": (function() {
-    return this.tS;
-  }),
-  "configurable": true
-}));
-Object.defineProperty($p, "pasteSourceButton", ({
-  "get": (function() {
-    return this.wV;
-  }),
-  "configurable": true
-}));
-Object.defineProperty($p, "showIoBtnsCheckbox", ({
-  "get": (function() {
-    return this.tY;
-  }),
-  "configurable": true
-}));
-Object.defineProperty($p, "programNameInput", ({
-  "get": (function() {
-    return this.hM;
-  }),
-  "configurable": true
-}));
-Object.defineProperty($p, "functionsList", ({
-  "get": (function() {
-    return this.wT;
-  }),
-  "configurable": true
-}));
-Object.defineProperty($p, "flowrunDrawIoBtns", ({
-  "get": (function() {
-    return this.wS;
-  }),
-  "configurable": true
-}));
-Object.defineProperty($p, "stmtOutput", ({
-  "get": (function() {
-    return this.dn;
-  }),
-  "configurable": true
-}));
-Object.defineProperty($p, "redoButton", ({
-  "get": (function() {
-    return this.Bk;
-  }),
-  "configurable": true
-}));
-Object.defineProperty($p, "newInputText$default$1", ({
-  "get": (function() {
-    return 10;
-  }),
-  "configurable": true
-}));
-Object.defineProperty($p, "debugVariables", ({
-  "get": (function() {
-    return this.n9;
-  }),
-  "configurable": true
-}));
-Object.defineProperty($p, "copySourceButton", ({
-  "get": (function() {
-    return this.wR;
-  }),
-  "configurable": true
-}));
-Object.defineProperty($p, "showConfigButton", ({
-  "get": (function() {
-    return this.wW;
-  }),
-  "configurable": true
-}));
-Object.defineProperty($p, "output", ({
-  "get": (function() {
-    return this.tU;
-  }),
-  "configurable": true
-}));
 Object.defineProperty($p, "clearOutputBtn", ({
   "get": (function() {
     return this.Bd;
-  }),
-  "configurable": true
-}));
-$p.newInputText = (function(...rest) {
-  return this.wd(((rest[0] === (void 0)) ? 10 : (rest[0] | 0)));
-});
-Object.defineProperty($p, "useInputPromptCheckbox", ({
-  "get": (function() {
-    return this.u0;
-  }),
-  "configurable": true
-}));
-Object.defineProperty($p, "copyGencodeButton", ({
-  "get": (function() {
-    return this.Bh;
-  }),
-  "configurable": true
-}));
-Object.defineProperty($p, "showCodeCheckbox", ({
-  "get": (function() {
-    return this.tV;
-  }),
-  "configurable": true
-}));
-Object.defineProperty($p, "newDeleteParamButton", ({
-  "get": (function() {
-    return this.WQ();
-  }),
-  "configurable": true
-}));
-Object.defineProperty($p, "codeArea", ({
-  "get": (function() {
-    return this.tR;
-  }),
-  "configurable": true
-}));
-Object.defineProperty($p, "loadButton", ({
-  "get": (function() {
-    return this.wU;
-  }),
-  "configurable": true
-}));
-Object.defineProperty($p, "drawArea", ({
-  "get": (function() {
-    return this.na;
-  }),
-  "configurable": true
-}));
-Object.defineProperty($p, "newInputRadio", ({
-  "get": (function() {
-    return this.WT();
-  }),
-  "configurable": true
-}));
-Object.defineProperty($p, "stopButton", ({
-  "get": (function() {
-    return this.tZ;
-  }),
-  "configurable": true
-}));
-Object.defineProperty($p, "downloadButton", ({
-  "get": (function() {
-    return this.Bj;
   }),
   "configurable": true
 }));
@@ -6167,45 +6002,54 @@ Object.defineProperty($p, "zoomResetButton", ({
   }),
   "configurable": true
 }));
-Object.defineProperty($p, "newInputSelect", ({
+$p.newInputText = (function(...rest) {
+  return this.wd(((rest[0] === (void 0)) ? 10 : (rest[0] | 0)));
+});
+Object.defineProperty($p, "echoEnteredValueCheckbox", ({
   "get": (function() {
-    return this.WU();
+    return this.tS;
   }),
   "configurable": true
 }));
-Object.defineProperty($p, "showFunctionsCheckbox", ({
+Object.defineProperty($p, "codeArea", ({
   "get": (function() {
-    return this.tX;
+    return this.tR;
   }),
   "configurable": true
 }));
-Object.defineProperty($p, "runtimeOutput", ({
+Object.defineProperty($p, "pasteSourceButton", ({
   "get": (function() {
-    return this.ir;
+    return this.wV;
   }),
   "configurable": true
 }));
-Object.defineProperty($p, "copyDotButton", ({
+Object.defineProperty($p, "addFunButton", ({
   "get": (function() {
-    return this.Bg;
+    return this.wP;
   }),
   "configurable": true
 }));
-Object.defineProperty($p, "closeConfigButton", ({
+Object.defineProperty($p, "codeLang", ({
   "get": (function() {
-    return this.Be;
+    return this.ox;
   }),
   "configurable": true
 }));
-Object.defineProperty($p, "deleteParamButton", ({
+Object.defineProperty($p, "showConfigButton", ({
   "get": (function() {
-    return this.Bi;
+    return this.wW;
   }),
   "configurable": true
 }));
-Object.defineProperty($p, "runStepButton", ({
+Object.defineProperty($p, "functionsList", ({
   "get": (function() {
-    return this.Bl;
+    return this.wT;
+  }),
+  "configurable": true
+}));
+Object.defineProperty($p, "stmtOutput", ({
+  "get": (function() {
+    return this.dn;
   }),
   "configurable": true
 }));
@@ -6215,33 +6059,21 @@ Object.defineProperty($p, "undoButton", ({
   }),
   "configurable": true
 }));
-Object.defineProperty($p, "newEnterButton", ({
+Object.defineProperty($p, "redoButton", ({
   "get": (function() {
-    return this.WS();
+    return this.Bk;
   }),
   "configurable": true
 }));
-Object.defineProperty($p, "addParamButton", ({
+Object.defineProperty($p, "runtimeOutput", ({
   "get": (function() {
-    return this.Bb;
+    return this.ir;
   }),
   "configurable": true
 }));
-Object.defineProperty($p, "newDeleteFunButton", ({
+Object.defineProperty($p, "stopButton", ({
   "get": (function() {
-    return this.WP();
-  }),
-  "configurable": true
-}));
-Object.defineProperty($p, "breakpointButton", ({
-  "get": (function() {
-    return this.Bc;
-  }),
-  "configurable": true
-}));
-Object.defineProperty($p, "configWidget", ({
-  "get": (function() {
-    return this.Bf;
+    return this.tZ;
   }),
   "configurable": true
 }));
@@ -6251,9 +6083,177 @@ Object.defineProperty($p, "showDebugVarsCheckbox", ({
   }),
   "configurable": true
 }));
+Object.defineProperty($p, "runStepButton", ({
+  "get": (function() {
+    return this.Bl;
+  }),
+  "configurable": true
+}));
+Object.defineProperty($p, "newDeleteParamButton", ({
+  "get": (function() {
+    return this.WQ();
+  }),
+  "configurable": true
+}));
+Object.defineProperty($p, "newDeleteFunButton", ({
+  "get": (function() {
+    return this.WP();
+  }),
+  "configurable": true
+}));
+Object.defineProperty($p, "syntaxOutput", ({
+  "get": (function() {
+    return this.oy;
+  }),
+  "configurable": true
+}));
+Object.defineProperty($p, "useInputPromptCheckbox", ({
+  "get": (function() {
+    return this.u0;
+  }),
+  "configurable": true
+}));
+Object.defineProperty($p, "showIoBtnsCheckbox", ({
+  "get": (function() {
+    return this.tY;
+  }),
+  "configurable": true
+}));
+Object.defineProperty($p, "newInputText$default$1", ({
+  "get": (function() {
+    return 10;
+  }),
+  "configurable": true
+}));
+Object.defineProperty($p, "copyDotButton", ({
+  "get": (function() {
+    return this.Bg;
+  }),
+  "configurable": true
+}));
+Object.defineProperty($p, "mountElem", ({
+  "get": (function() {
+    return this.r5;
+  }),
+  "configurable": true
+}));
+Object.defineProperty($p, "addParamButton", ({
+  "get": (function() {
+    return this.Bb;
+  }),
+  "configurable": true
+}));
+Object.defineProperty($p, "runButton", ({
+  "get": (function() {
+    return this.r6;
+  }),
+  "configurable": true
+}));
 Object.defineProperty($p, "newDuplicateFunButton", ({
   "get": (function() {
     return this.WR();
+  }),
+  "configurable": true
+}));
+Object.defineProperty($p, "showFunctionsCheckbox", ({
+  "get": (function() {
+    return this.tX;
+  }),
+  "configurable": true
+}));
+Object.defineProperty($p, "flowrunDrawIoBtns", ({
+  "get": (function() {
+    return this.wS;
+  }),
+  "configurable": true
+}));
+Object.defineProperty($p, "newEnterButton", ({
+  "get": (function() {
+    return this.WS();
+  }),
+  "configurable": true
+}));
+Object.defineProperty($p, "configWidget", ({
+  "get": (function() {
+    return this.Bf;
+  }),
+  "configurable": true
+}));
+Object.defineProperty($p, "output", ({
+  "get": (function() {
+    return this.tU;
+  }),
+  "configurable": true
+}));
+Object.defineProperty($p, "programNameInput", ({
+  "get": (function() {
+    return this.hM;
+  }),
+  "configurable": true
+}));
+Object.defineProperty($p, "newInputRadio", ({
+  "get": (function() {
+    return this.WT();
+  }),
+  "configurable": true
+}));
+Object.defineProperty($p, "newInputSelect", ({
+  "get": (function() {
+    return this.WU();
+  }),
+  "configurable": true
+}));
+Object.defineProperty($p, "showCodeCheckbox", ({
+  "get": (function() {
+    return this.tV;
+  }),
+  "configurable": true
+}));
+Object.defineProperty($p, "deleteParamButton", ({
+  "get": (function() {
+    return this.Bi;
+  }),
+  "configurable": true
+}));
+Object.defineProperty($p, "loadButton", ({
+  "get": (function() {
+    return this.wU;
+  }),
+  "configurable": true
+}));
+Object.defineProperty($p, "downloadButton", ({
+  "get": (function() {
+    return this.Bj;
+  }),
+  "configurable": true
+}));
+Object.defineProperty($p, "closeConfigButton", ({
+  "get": (function() {
+    return this.Be;
+  }),
+  "configurable": true
+}));
+Object.defineProperty($p, "drawArea", ({
+  "get": (function() {
+    return this.na;
+  }),
+  "configurable": true
+}));
+Object.defineProperty($p, "copyGencodeButton", ({
+  "get": (function() {
+    return this.Bh;
+  }),
+  "configurable": true
+}));
+Object.defineProperty($p, "copySourceButton", ({
+  "get": (function() {
+    return this.wR;
+  }),
+  "configurable": true
+}));
+Object.defineProperty($p, "breakpointButton", ({
+  "get": (function() {
+    return this.Bc;
   }),
   "configurable": true
 }));
@@ -60950,9 +60950,18 @@ $p.o = (function(n) {
 $p.g3 = (function() {
   return $f_T__trim__T(((((((" fillcolor=\"" + this.mf) + "\" color=\"") + this.n8) + "\" fontcolor=\"") + this.mg) + "\" "));
 });
-Object.defineProperty($p, "graphvizColors", ({
+Object.defineProperty($p, "border", ({
   "get": (function() {
-    return this.g3();
+    return this.n8;
+  }),
+  "configurable": true
+}));
+$p.withFill = (function(arg) {
+  return new $c_Ldev_sacode_flowrun_Color(arg, this.n8, this.mg);
+});
+Object.defineProperty($p, "fill", ({
+  "get": (function() {
+    return this.mf;
   }),
   "configurable": true
 }));
@@ -60965,24 +60974,15 @@ Object.defineProperty($p, "font", ({
   }),
   "configurable": true
 }));
-Object.defineProperty($p, "fill", ({
+Object.defineProperty($p, "graphvizColors", ({
   "get": (function() {
-    return this.mf;
+    return this.g3();
   }),
   "configurable": true
 }));
-$p.withFill = (function(arg) {
-  return new $c_Ldev_sacode_flowrun_Color(arg, this.n8, this.mg);
-});
 $p.withBorder = (function(arg) {
   return new $c_Ldev_sacode_flowrun_Color(this.mf, arg, this.mg);
 });
-Object.defineProperty($p, "border", ({
-  "get": (function() {
-    return this.n8;
-  }),
-  "configurable": true
-}));
 function $isArrayOf_Ldev_sacode_flowrun_Color(obj, depth) {
   return (!(!(((obj && obj.$classData) && (obj.$classData.D === depth)) && obj.$classData.B.n.cA)));
 }
@@ -61157,27 +61157,18 @@ $p.o = (function(n) {
     }
   }
 });
-Object.defineProperty($p, "falseLabelColor", ({
-  "get": (function() {
-    return this.eW;
-  }),
-  "configurable": true
-}));
-Object.defineProperty($p, "fontColor", ({
-  "get": (function() {
-    return this.gc;
-  }),
-  "configurable": true
-}));
-$p.withCallNode = (function(arg) {
-  return new $c_Ldev_sacode_flowrun_FlowRunTheme(this.gd, this.fS, this.ga, this.g7, this.fR, this.dI, arg, this.g9, this.gc, this.gb, this.eX, this.eW);
+$p.withTrueLabelColor = (function(arg) {
+  return new $c_Ldev_sacode_flowrun_FlowRunTheme(this.gd, this.fS, this.ga, this.g7, this.fR, this.dI, this.g8, this.g9, this.gc, this.gb, arg, this.eW);
 });
-Object.defineProperty($p, "trueLabelColor", ({
-  "get": (function() {
-    return this.eX;
-  }),
-  "configurable": true
-}));
+$p.withDeclareNode = (function(arg) {
+  return new $c_Ldev_sacode_flowrun_FlowRunTheme(this.gd, this.fS, arg, this.g7, this.fR, this.dI, this.g8, this.g9, this.gc, this.gb, this.eX, this.eW);
+});
+$p.withAssignNode = (function(arg) {
+  return new $c_Ldev_sacode_flowrun_FlowRunTheme(this.gd, this.fS, this.ga, arg, this.fR, this.dI, this.g8, this.g9, this.gc, this.gb, this.eX, this.eW);
+});
+$p.withFontName = (function(arg) {
+  return new $c_Ldev_sacode_flowrun_FlowRunTheme(arg, this.fS, this.ga, this.g7, this.fR, this.dI, this.g8, this.g9, this.gc, this.gb, this.eX, this.eW);
+});
 $p.withFontColor = (function(arg) {
   return new $c_Ldev_sacode_flowrun_FlowRunTheme(this.gd, this.fS, this.ga, this.g7, this.fR, this.dI, this.g8, this.g9, arg, this.gb, this.eX, this.eW);
 });
@@ -61187,12 +61178,15 @@ Object.defineProperty($p, "callNode", ({
   }),
   "configurable": true
 }));
-$p.withTrueLabelColor = (function(arg) {
-  return new $c_Ldev_sacode_flowrun_FlowRunTheme(this.gd, this.fS, this.ga, this.g7, this.fR, this.dI, this.g8, this.g9, this.gc, this.gb, arg, this.eW);
-});
-Object.defineProperty($p, "assignNode", ({
+Object.defineProperty($p, "edgeColor", ({
   "get": (function() {
-    return this.g7;
+    return this.gb;
+  }),
+  "configurable": true
+}));
+Object.defineProperty($p, "trueLabelColor", ({
+  "get": (function() {
+    return this.eX;
   }),
   "configurable": true
 }));
@@ -61202,20 +61196,14 @@ Object.defineProperty($p, "startEndNode", ({
   }),
   "configurable": true
 }));
-$p.withStartEndNode = (function(arg) {
-  return new $c_Ldev_sacode_flowrun_FlowRunTheme(this.gd, arg, this.ga, this.g7, this.fR, this.dI, this.g8, this.g9, this.gc, this.gb, this.eX, this.eW);
-});
-$p.withEdgeColor = (function(arg) {
-  return new $c_Ldev_sacode_flowrun_FlowRunTheme(this.gd, this.fS, this.ga, this.g7, this.fR, this.dI, this.g8, this.g9, this.gc, arg, this.eX, this.eW);
-});
 Object.defineProperty($p, "loopNode", ({
   "get": (function() {
     return this.dI;
   }),
   "configurable": true
 }));
-$p.withIoNode = (function(arg) {
-  return new $c_Ldev_sacode_flowrun_FlowRunTheme(this.gd, this.fS, this.ga, this.g7, arg, this.dI, this.g8, this.g9, this.gc, this.gb, this.eX, this.eW);
+$p.withEdgeColor = (function(arg) {
+  return new $c_Ldev_sacode_flowrun_FlowRunTheme(this.gd, this.fS, this.ga, this.g7, this.fR, this.dI, this.g8, this.g9, this.gc, arg, this.eX, this.eW);
 });
 Object.defineProperty($p, "fontName", ({
   "get": (function() {
@@ -61223,12 +61211,33 @@ Object.defineProperty($p, "fontName", ({
   }),
   "configurable": true
 }));
+$p.withCommentNode = (function(arg) {
+  return new $c_Ldev_sacode_flowrun_FlowRunTheme(this.gd, this.fS, this.ga, this.g7, this.fR, this.dI, this.g8, arg, this.gc, this.gb, this.eX, this.eW);
+});
+Object.defineProperty($p, "falseLabelColor", ({
+  "get": (function() {
+    return this.eW;
+  }),
+  "configurable": true
+}));
+$p.withFalseLabelColor = (function(arg) {
+  return new $c_Ldev_sacode_flowrun_FlowRunTheme(this.gd, this.fS, this.ga, this.g7, this.fR, this.dI, this.g8, this.g9, this.gc, this.gb, this.eX, arg);
+});
+$p.withIoNode = (function(arg) {
+  return new $c_Ldev_sacode_flowrun_FlowRunTheme(this.gd, this.fS, this.ga, this.g7, arg, this.dI, this.g8, this.g9, this.gc, this.gb, this.eX, this.eW);
+});
+Object.defineProperty($p, "commentNode", ({
+  "get": (function() {
+    return this.g9;
+  }),
+  "configurable": true
+}));
 $p.withLoopNode = (function(arg) {
   return new $c_Ldev_sacode_flowrun_FlowRunTheme(this.gd, this.fS, this.ga, this.g7, this.fR, arg, this.g8, this.g9, this.gc, this.gb, this.eX, this.eW);
 });
-Object.defineProperty($p, "declareNode", ({
+Object.defineProperty($p, "assignNode", ({
   "get": (function() {
-    return this.ga;
+    return this.g7;
   }),
   "configurable": true
 }));
@@ -61238,32 +61247,23 @@ Object.defineProperty($p, "ioNode", ({
   }),
   "configurable": true
 }));
-Object.defineProperty($p, "commentNode", ({
+$p.withStartEndNode = (function(arg) {
+  return new $c_Ldev_sacode_flowrun_FlowRunTheme(this.gd, arg, this.ga, this.g7, this.fR, this.dI, this.g8, this.g9, this.gc, this.gb, this.eX, this.eW);
+});
+Object.defineProperty($p, "fontColor", ({
   "get": (function() {
-    return this.g9;
+    return this.gc;
   }),
   "configurable": true
 }));
-$p.withCommentNode = (function(arg) {
-  return new $c_Ldev_sacode_flowrun_FlowRunTheme(this.gd, this.fS, this.ga, this.g7, this.fR, this.dI, this.g8, arg, this.gc, this.gb, this.eX, this.eW);
-});
-$p.withFontName = (function(arg) {
-  return new $c_Ldev_sacode_flowrun_FlowRunTheme(arg, this.fS, this.ga, this.g7, this.fR, this.dI, this.g8, this.g9, this.gc, this.gb, this.eX, this.eW);
-});
-$p.withFalseLabelColor = (function(arg) {
-  return new $c_Ldev_sacode_flowrun_FlowRunTheme(this.gd, this.fS, this.ga, this.g7, this.fR, this.dI, this.g8, this.g9, this.gc, this.gb, this.eX, arg);
-});
-$p.withDeclareNode = (function(arg) {
-  return new $c_Ldev_sacode_flowrun_FlowRunTheme(this.gd, this.fS, arg, this.g7, this.fR, this.dI, this.g8, this.g9, this.gc, this.gb, this.eX, this.eW);
-});
-Object.defineProperty($p, "edgeColor", ({
+Object.defineProperty($p, "declareNode", ({
   "get": (function() {
-    return this.gb;
+    return this.ga;
   }),
   "configurable": true
 }));
-$p.withAssignNode = (function(arg) {
-  return new $c_Ldev_sacode_flowrun_FlowRunTheme(this.gd, this.fS, this.ga, arg, this.fR, this.dI, this.g8, this.g9, this.gc, this.gb, this.eX, this.eW);
+$p.withCallNode = (function(arg) {
+  return new $c_Ldev_sacode_flowrun_FlowRunTheme(this.gd, this.fS, this.ga, this.g7, this.fR, this.dI, arg, this.g9, this.gc, this.gb, this.eX, this.eW);
 });
 function $isArrayOf_Ldev_sacode_flowrun_FlowRunTheme(obj, depth) {
   return (!(!(((obj && obj.$classData) && (obj.$classData.D === depth)) && obj.$classData.B.n.cH)));
